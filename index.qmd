@@ -49,22 +49,43 @@ Building on this interdisciplinary background, I am increasingly interested in *
 <div class="journey-steps" role="list" aria-label="Professional and academic progression">
   <div class="journey-step" role="listitem">
     <span class="journey-icon" aria-hidden="true"><i class="bi bi-gear"></i></span>
-    <div class="journey-copy"><strong>Engineering</strong><span>UFRJ · Quantitative foundations</span></div>
+    <div class="journey-copy"><strong>Engineering</strong><span>UFRJ · Quantitative Foundations · <em>cum laude</em></span></div>
   </div>
   <div class="journey-step" role="listitem">
     <span class="journey-icon" aria-hidden="true"><i class="bi bi-bank"></i></span>
-    <div class="journey-copy"><strong>Public Policy</strong><span>UCLA · Economics & empirical research</span></div>
+    <div class="journey-copy"><strong>Public Policy</strong><span>UCLA · Economics & Empirical Research</span></div>
   </div>
   <div class="journey-step" role="listitem">
     <span class="journey-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
-    <div class="journey-copy"><strong>Data & ML</strong><span>Industry · Real-world systems</span></div>
+    <div class="journey-copy"><strong>Data & ML</strong><span>Industry · Real-world Systems</span></div>
   </div>
   <div class="journey-step journey-current" role="listitem">
-    <span class="journey-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
-    <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus · Development & evaluation</span></div>
+    <span class="journey-icon" aria-hidden="true"><i class="bi-shield-check"></i></span>
+    <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus · Development & Evaluation</span></div>
   </div>
 </div>
 ```
+
+:::
+
+## Education
+
+::: {.academic-panel}
+
+::: {.academic-entry}
+**UCLA — University of California, Los Angeles**  
+Master in Economics & Public Policy. 
+
+- Recipient of the **Lemann Foundation Scholarship**, the **UCLA Luskin Scholarship**, and the **MPP Alumni Leadership & Fellowship**.
+:::
+
+::: {.academic-entry}
+**UFRJ — Federal University of Rio de Janeiro**  
+Mechanical Engineering, graduated *cum laude*. 
+
+- Recipient of the **General Electric Scholarship**.
+- **CAPES Scholar** at North Carolina State University (USA, 1 Semester, 3.9 GPA)
+:::
 
 :::
 
@@ -90,29 +111,11 @@ Exploring **AI systems development, human-AI decision-making, governance, and so
 
 ### Foundations for Causal Inference
 
-Developing a course covering **Probability, Statistical Inference, Regression, and Causal Inference**, connecting theoretical foundations with real-world applications.
+Developing a course covering **Probability, Statistical Inference and Causal Inference**, connecting theory with real-world applications.
 
 [Explore Foundations →](https://caiocvelasco.github.io/foundations-for-causal-inference/)
 :::
 :::
-:::
-
-## Academic Training
-
-::: {.academic-panel}
-
-::: {.academic-entry}
-**UFRJ — Federal University of Rio de Janeiro**  
-Mechanical Engineering, graduated *cum laude*.  
-Recipient of the **General Electric Scholarship**.
-:::
-
-::: {.academic-entry}
-**UCLA — University of California, Los Angeles**  
-Master in Economics & Public Policy.  
-Recipient of the **Lemann Foundation Scholarship** and **UCLA Luskin Scholarship**.
-:::
-
 :::
 
 ## Quantitative Methods & Applied Research {#selected-projects}

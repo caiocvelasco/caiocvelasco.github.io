@@ -51,11 +51,13 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
 .initiative-card { border: 1px solid var(--line); border-radius: .8rem; padding: 1.5rem; background: #fff; min-height: 250px; height: 100%; box-shadow: 0 8px 25px rgba(25,53,83,.035); }
 .initiative-card h3 { margin-top: .55rem; font-size: 1.26rem; }
 .initiative-card a { font-weight: 650; }
-.academic-panel { background: var(--wash); border: 1px solid var(--line); padding: 1.35rem; border-radius: .7rem; }
+.academic-panel { background: var(--wash); border: 1px solid var(--line); padding: 1.35rem 1.35rem .65rem; border-radius: .7rem; }
 .academic-panel h3 { margin-top: 0; }
 .academic-entry { padding: .85rem 0; }
 .academic-entry + .academic-entry { border-top: 1px solid var(--line); }
 .academic-entry p { margin: 0; }
+.academic-entry ul { margin: .35rem 0 0; }
+.academic-entry > :last-child { margin-bottom: 0; }
 .academic-entry strong { color: var(--ink); }
 @media (max-width: 900px) {
   .portfolio-layout { grid-template-columns: 245px minmax(0, 1fr); column-gap: 2rem; }
