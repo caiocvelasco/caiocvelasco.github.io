@@ -64,7 +64,6 @@ Building on this interdisciplinary background, I am increasingly interested in *
     <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus · Development & evaluation</span></div>
   </div>
 </div>
-<div class="journey-note">Connecting quantitative methods, institutional decision-making, and real-world technology to develop and evaluate AI systems.</div>
 ```
 
 :::
