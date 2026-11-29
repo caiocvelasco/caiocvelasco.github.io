@@ -41,6 +41,31 @@ I have also designed and migrated **production-grade data pipelines and analytic
 
 Building on this interdisciplinary background, I am increasingly interested in **AI systems development, evaluation, and governance**, including **LLM-based applications, RAG, and AI agents**. Through [**AI Governance Lab**](https://aigovernancelab.org/), I am exploring how **AI systems, empirical evidence, and causal reasoning** can support better institutional decision-making, responsible AI adoption, and public policy.
 
+## My Journey {#my-journey}
+
+::: {.career-journey}
+<div class="journey-steps" role="list" aria-label="Professional and academic progression">
+  <div class="journey-step" role="listitem">
+    <span class="journey-icon" aria-hidden="true"><i class="bi bi-gear"></i></span>
+    <div class="journey-copy"><strong>Engineering</strong><span>UFRJ · Quantitative foundations</span></div>
+  </div>
+  <div class="journey-step" role="listitem">
+    <span class="journey-icon" aria-hidden="true"><i class="bi bi-bank"></i></span>
+    <div class="journey-copy"><strong>Public Policy</strong><span>UCLA · Economics & empirical research</span></div>
+  </div>
+  <div class="journey-step" role="listitem">
+    <span class="journey-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
+    <div class="journey-copy"><strong>Data & ML</strong><span>Industry · Real-world systems</span></div>
+  </div>
+  <div class="journey-step journey-current" role="listitem">
+    <span class="journey-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+    <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus · Development & evaluation</span></div>
+  </div>
+</div>
+
+<div class="journey-note">Connecting quantitative methods, institutional decision-making, and real-world technology to develop and evaluate AI systems.</div>
+:::
+
 ## Research & Initiatives {#research-initiatives}
 
 I am developing two complementary initiatives connecting **AI systems, empirical evidence, rigorous quantitative methods, and policy**.
