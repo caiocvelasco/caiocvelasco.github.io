@@ -126,16 +126,19 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
 .journey-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 2rem;
 }
 .journey-step { position: relative; min-width: 0; }
 .journey-step:not(:last-child)::after {
   content: "→";
   position: absolute;
-  right: -.79rem;
-  top: .45rem;
-  color: #8495a5;
-  font-size: 1rem;
+  right: -1rem;
+  transform: translateX(50%);
+  top: .37rem;
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.2;
 }
 .journey-icon {
   display: flex;
