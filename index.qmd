@@ -44,6 +44,8 @@ Building on this interdisciplinary background, I am increasingly interested in *
 ## My Journey {#my-journey}
 
 ::: {.career-journey}
+
+```{=html}
 <div class="journey-steps" role="list" aria-label="Professional and academic progression">
   <div class="journey-step" role="listitem">
     <span class="journey-icon" aria-hidden="true"><i class="bi bi-gear"></i></span>
@@ -62,8 +64,9 @@ Building on this interdisciplinary background, I am increasingly interested in *
     <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus · Development & evaluation</span></div>
   </div>
 </div>
-
 <div class="journey-note">Connecting quantitative methods, institutional decision-making, and real-world technology to develop and evaluate AI systems.</div>
+```
+
 :::
 
 ## Research & Initiatives {#research-initiatives}
