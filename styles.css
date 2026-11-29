@@ -132,9 +132,9 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
 .journey-step:not(:last-child)::after {
   content: "→";
   position: absolute;
-  right: -1rem;
-  transform: translateX(50%);
-  top: .37rem;
+  left: calc(100% + 1rem);
+  top: 1.15rem;
+  transform: translate(-50%, -50%);
   color: var(--accent);
   font-size: 1.35rem;
   font-weight: 750;
@@ -171,14 +171,6 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
   background: #eaf3fa;
   border-color: #c9ddeb;
 }
-.journey-note {
-  margin-top: 1rem;
-  padding-top: .85rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .83rem;
-  line-height: 1.5;
-}
 @media (max-width: 1000px) {
   .journey-steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 1.2rem; }
   .journey-step:nth-child(2)::after { display: none; }
@@ -190,5 +182,4 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
   .journey-icon { margin-bottom: 0; }
   .journey-step::after { display: none; }
   .journey-copy { padding-top: .15rem; }
-  .journey-note { margin-top: .85rem; }
 }
