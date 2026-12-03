@@ -133,6 +133,52 @@ Empreendedorismo, trabalho independente, prestação de serviços internacionais
 :::
 :::
 
+## Dois princípios que orientam a mentoria
+
+Não acredito em fórmulas prontas para a vida ou a carreira. Mas existem alguns princípios que aprendi a valorizar ao longo da minha trajetória e que considero importantes para transformar reflexões em ações concretas. São princípios que eu mesmo procuro aplicar e que continuo aperfeiçoando.
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.mentoria-card}
+<div class="card-kicker" style="display:flex;align-items:center;justify-content:space-between;"><i class="bi bi-house-door" aria-hidden="true" style="font-size:1.4rem;"></i><span>01</span></div>
+
+### Estruturar a casa
+
+Antes de pensar em grandes mudanças, **precisamos olhar para o básico**: sua rotina, organização, **saúde e atividade física**, finanças, prioridades e compromissos.
+
+Não se trata de ter uma vida perfeitamente organizada, acordar às 5 da manhã ou buscar produtividade a qualquer custo. Trata-se de refletir se você tem uma estrutura mínima no seu dia que permita transformar intenções em ações, com consistência e sem perder de vista o que realmente importa.
+
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.mentoria-card}
+<div class="card-kicker" style="display:flex;align-items:center;justify-content:space-between;"><i class="bi bi-compass" aria-hidden="true" style="font-size:1.4rem;"></i><span>02</span></div>
+
+### Play the Game
+
+O mundo tem regras, incentivos, oportunidades e limitações. **Entender como ele funciona é parte importante de construir o próprio caminho**.
+
+Não basta desenvolver competências ou ter boas intenções. Também precisamos **entender como o jogo funciona**, identificar oportunidades, construir relacionamentos, comunicar nossas capacidades, desenvolver uma reputação e compreender como o mercado e as instituições funcionam.
+
+Isso **não significa abrir mão dos nossos valores para competir**. Significa participar do jogo de maneira consciente, estratégica e autêntica.
+:::
+:::
+:::
+
+::: {.mentoria-card style="margin-top:1rem; background:var(--wash); box-shadow:none;"}
+<div class="card-kicker">FERRAMENTA TRANSVERSAL</div>
+
+### <i class="bi bi-stars" aria-hidden="true" style="color:var(--accent);margin-right:.4rem;"></i> Use a IA a seu favor
+
+Mais do que aprender a usar o ChatGPT ou o Claude, a proposta é **incorporar a IA ao seu dia a dia de maneira prática, crítica e consciente**: organizar sua rotina, estruturar projetos, explorar oportunidades e acompanhar seus objetivos.
+
+O ponto aqui é te *"pressionar" um pouco* para acompanhar a velocidade das transformações do mundo de hoje.
+:::
+
+<br>
+
+Esses dois princípios orientam nosso acompanhamento individual. Podemos trabalhá-los nas reflexões semanais, nos compromissos que estabelecermos juntos e no **Caderno Individual de Trajetória** (**veja abaixo**), conectando reflexão, organização e ação de acordo com suas necessidades.
+
 ## Como funciona
 
 A mentoria é um processo individual de reflexão, exploração e construção de caminhos. Embora cada trajetória seja única, o acompanhamento está organizado em quatro etapas complementares.
@@ -199,7 +245,7 @@ Não ofereço fórmulas prontas nem garantias de emprego, bolsas ou admissões. 
 
 ::: {.grid .mentoria-stats}
 ::: {.g-col-12 .g-col-md-4}
-**6 semanas**
+**6 a 8 semanas**
 
 de acompanhamento
 :::
@@ -211,7 +257,7 @@ nesta edição piloto
 ::: {.g-col-12 .g-col-md-4}
 **Encontros semanais**
 
-online | 60 min
+online | 30 a 60 min
 :::
 :::
 
