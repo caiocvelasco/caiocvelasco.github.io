@@ -16,6 +16,8 @@
 - Preserve all eight previous project cards, links, ExamPrep and mentorship; extend browser tests for ten cards, education and thumbnails.
 - Preview workflow triggered for this branch; upload standalone artifact; deployment gated to main only.
 
+- Initial homepage preview reviewed positively by user; requested stacked governance pillars and narrower visual (35/65 desktop split). Updated CSS and browser assertions; final visual review pending. Profile headline alternatives discussed; existing wording retained pending selection.
+
 ## Pending / known issues
 - Confirm preview workflow result and visually review desktop/mobile layout with user before merge. No claim of passing tests until workflow completes.
 - Lab feature uses a responsive HTML/CSS visual rather than a new raster logo; design review pending.
