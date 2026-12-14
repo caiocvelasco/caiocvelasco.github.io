@@ -12,11 +12,11 @@ page-layout: full
 
 # Caio Velasco
 
-<div class="profile-kicker">AI DEVELOPMENT · GOVERNANCE · PUBLIC POLICY</div>
+<div class="profile-kicker">DATA & AI · GOVERNANCE · POLICY</div>
 
 **Data Scientist** with **6+ years of experience** in Data Science, Analytics Engineering, Data Engineering, and Quantitative Research.
 
-Interested in **AI Development, AI Governance, Causal Inference, and Evidence-Based Public Policy**.
+Interested in **AI Systems, Responsible AI & Governance, Causal Inference, and Evidence-Informed Decision-Making**.
 
 [GitHub](https://github.com/caiocvelasco){.profile-link} · [LinkedIn](https://www.linkedin.com/in/caiovelasco/){.profile-link}
 
