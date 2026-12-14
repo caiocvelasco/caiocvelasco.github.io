@@ -102,6 +102,19 @@ def verify(base, sha=None):
                     response = page.goto(url(path), wait_until="load")
                     assert response and response.ok, f"Missing page: {path}"
                     expect(page.locator(selector).first).to_be_visible()
+                    if path.startswith("projects/"):
+                        flow = page.locator(".examprep-workflow")
+                        expect(flow).to_be_visible()
+                        expect(flow.locator(".architecture-silver .architecture-node")).to_have_count(2)
+                        expect(flow.locator(".workflow-artifacts")).to_contain_text("Quarantine")
+                        expect(flow.locator(".workflow-tables code")).to_have_count(3)
+                        expect(flow).to_contain_text("OLTP")
+                        expect(flow).to_contain_text("OLAP")
+                        expect(flow).to_contain_text("SEMANTIC LAYER")
+                        expect(page.locator("h2").filter(has_text="AI Governance")).to_be_visible()
+                        expect(page.locator("pre").filter(has_text="ai_in_production_app")).to_be_visible()
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"ExamPrep horizontal overflow at {width}"
+
                 print(f"PASS: {width}px — ten cards, education, thumbnails, grid, logo, menu weights, links, ExamPrep and Mentoria")
                 context.close()
         finally:
