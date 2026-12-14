@@ -9,13 +9,45 @@ description: "Mentoria individual em carreira, educação e oportunidades intern
 ::: {.mentoria-hero}
 <div class="card-kicker">MENTORIA INDIVIDUAL · EM PORTUGUÊS</div>
 
-# Existem mais caminhos do que aqueles que você conhece.
+# Construa sua próxima etapa com estratégia e clareza.
 
-_Carreira, educação, experiências internacionais e **novas possibilidades**._
+_Carreira, formação e experiências internacionais._
 
-Um acompanhamento **individual** para quem deseja ampliar perspectivas, **abrir a cabeça**, tomar decisões mais informadas e construir sua própria trajetória. **A mentoria é paga**.
+Mentoria individual paga para quem deseja estudar ou viver no exterior, crescer profissionalmente ou transformar decisões importantes em ações concretas.
 
 [Vamos conversar pelo WhatsApp](https://wa.me/5521970552346?text=Ol%C3%A1%2C%20Caio%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20mentoria.){.btn .btn-primary}
+:::
+
+## O que podemos trabalhar juntos
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+::: {.mentoria-card}
+<div class="card-kicker">01</div>
+
+### Formação e experiência internacional
+
+Mestrados, doutorados, bolsas de estudo, candidaturas e planejamento para estudar ou viver no exterior.
+:::
+:::
+::: {.g-col-12 .g-col-md-4}
+::: {.mentoria-card}
+<div class="card-kicker">02</div>
+
+### Estratégia de carreira
+
+Crescimento, transições, posicionamento, networking e acesso ao mercado internacional.
+:::
+:::
+::: {.g-col-12 .g-col-md-4}
+::: {.mentoria-card}
+<div class="card-kicker">03</div>
+
+### Desenvolvimento e autonomia
+
+Competências, projetos próprios, organização e acompanhamento de objetivos, com apoio da IA.
+:::
+:::
 :::
 
 ## Uma trajetória nada linear
@@ -23,11 +55,11 @@ Um acompanhamento **individual** para quem deseja ampliar perspectivas, **abrir 
 ::: {.mentoria-bio}
 <img src="../assets/img/caio_ucla.JPG" alt="Caio Velasco" class="mentoria-photo" style="width: 200px; height: 213px; max-width: 40%; float: left; margin: 0 1.5rem 1rem 0; object-fit: cover; border-radius: .75rem;">
 
-Ao longo da minha trajetória, tive a oportunidade de estudar, trabalhar e viver em diferentes países, transitar entre áreas do conhecimento e desenvolver projetos independentes.
+Formei-me em Engenharia Mecânica na UFRJ, como primeiro da turma, *cum laude*. Fiz mestrado em Políticas Públicas na UCLA com bolsa integral da [Fundação Lemann](https://fundacaolemann.org.br/en/partners/universities/) e iniciei um doutorado em Economia na Holanda.
 
-Eu me formei em Engenharia Mecânica na UFRJ, como primeiro da turma, *cum laude*. Fiz mestrado na UCLA com bolsa da Fundação Lemann, fui o primeiro funcionário da Stone no Brasil e fundei o MePrepara. Minha experiência inclui pesquisa acadêmica, candidaturas a Mestrados e PhDs de prestígio internacionais, projetos com clientes brasileiros, americanos e europeus e quase 10 anos vivendo nos Estados Unidos, na Holanda, em Portugal e na Espanha.
+Fui o primeiro funcionário da Stone no Brasil, fundei o MePrepara e trabalhei em projetos de dados para clientes brasileiros, americanos e europeus. Vivi quase dez anos nos Estados Unidos, na Holanda, em Portugal e na Espanha.
 
-Minha trajetória **nunca** foi linear. Foi construída por meio de escolhas, mudanças de direção, dúvidas, erros e recomeços. Acredito que muitas pessoas podem construir trajetórias interessantes, mas nem sempre têm acesso às informações, referências e conexões necessárias para identificar os caminhos disponíveis.
+Minha trajetória foi construída com escolhas, mudanças de direção e recomeços. Quero compartilhar essa experiência para ajudar você a construir a sua.
 :::
 
 ::: {.grid .mentoria-stats}
@@ -53,7 +85,8 @@ seguidores no LinkedIn
 :::
 :::
 
-## Minha trajetória, em etapas
+<details>
+<summary>Conheça minha trajetória em etapas</summary>
 
 <div class="mentoria-timeline">
 <div class="timeline-entry"><img class="timeline-flag" src="../assets/img/flag-br.svg" alt="Brasil"><div><h3>Colégio Militar do Rio de Janeiro</h3><p>Minha formação escolar é **pública federal**. Foi aqui o início da minha educação.</p></div></div>
@@ -66,76 +99,17 @@ seguidores no LinkedIn
 <div class="timeline-entry"><img class="timeline-flag" src="../assets/img/flag-es.svg" alt="Espanha"><div><h3>Espanha · Nômade digital e Cidadania</h3><p>Mobilidade internacional como estratégia de vida: trabalho remoto, visto de nômade digital e **conquista da Cidadania Espanhola em tempo recorde**.</p></div></div>
 </div>
 
+</details>
+
 ::: {.mentoria-human}
 ## O lado humano
 
-Acima de qualquer conquista acadêmica ou profissional, sou uma pessoa profundamente **humana**. A empatia, a curiosidade pela história de outras pessoas e a possibilidade de contribuir para suas vidas são coisas que me **mantêm vivo e dão sentido ao que faço**.
-
-Acredito que essa capacidade de **ouvir**, **compreender** e **me colocar no lugar do outro** é o que tenho de melhor a oferecer nesta mentoria.
-:::
-
-## O que podemos trabalhar juntos
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker">01</div>
-
-### Direção e decisões de vida
-
-Entender seu momento atual, identificar prioridades, questionar escolhas e explorar possíveis trajetórias profissionais e pessoais.
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker">02</div>
-
-### Carreira e posicionamento profissional
-
-Transições, entendimento do mercado, identificação de oportunidades e construção de um posicionamento coerente com seus objetivos.
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker">03</div>
-
-### Internacionalização e mobilidade
-
-Morar fora, trabalhar para o exterior, conhecer diferentes mercados e avaliar as possibilidades e os desafios de uma vida internacional.
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker">04</div>
-
-### Educação e oportunidades acadêmicas
-
-Bolsas, mestrados, doutorados, universidades internacionais, candidaturas, GRE, GMAT e cartas de recomendação.
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker">05</div>
-
-### Networking e construção de oportunidades
-
-Identificar pessoas relevantes, estabelecer conexões, abordar profissionais e utilizar o LinkedIn de maneira estratégica.
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker">06</div>
-
-### Autonomia profissional e novos projetos
-
-Empreendedorismo, trabalho independente, prestação de serviços internacionais, marca pessoal e projetos próprios.
-:::
-:::
+Acredito que ouvir, compreender o contexto de cada pessoa e compartilhar experiências com empatia são partes essenciais da mentoria.
 :::
 
 ## Dois princípios que orientam a mentoria
 
-Não acredito em fórmulas prontas para a vida ou a carreira. Mas existem alguns princípios que aprendi a valorizar ao longo da minha trajetória e que considero importantes para transformar reflexões em ações concretas. São princípios que eu mesmo procuro aplicar e que continuo aperfeiçoando.
+Dois princípios orientam nosso trabalho: criar condições para avançar e entender como as oportunidades funcionam.
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
@@ -144,9 +118,7 @@ Não acredito em fórmulas prontas para a vida ou a carreira. Mas existem alguns
 
 ### Estruturar a casa
 
-Antes de pensar em grandes mudanças, **precisamos olhar para o básico**: sua rotina, organização, **saúde e atividade física**, finanças, prioridades e compromissos.
-
-Não se trata de ter uma vida perfeitamente organizada, acordar às 5 da manhã ou buscar produtividade a qualquer custo. Trata-se de refletir se você tem uma estrutura mínima no seu dia que permita transformar intenções em ações, com consistência e sem perder de vista o que realmente importa.
+Organizar rotina, saúde, atividade física, finanças e prioridades para transformar intenções em ações sustentáveis.
 
 :::
 :::
@@ -156,11 +128,7 @@ Não se trata de ter uma vida perfeitamente organizada, acordar às 5 da manhã 
 
 ### Play the Game
 
-O mundo tem regras, incentivos, oportunidades e limitações. **Entender como ele funciona é parte importante de construir o próprio caminho**.
-
-Não basta desenvolver competências ou ter boas intenções. Também precisamos **entender como o jogo funciona**, identificar oportunidades, construir relacionamentos, comunicar nossas capacidades, desenvolver uma reputação e compreender como o mercado e as instituições funcionam.
-
-Isso **não significa abrir mão dos nossos valores para competir**. Significa participar do jogo de maneira consciente, estratégica e autêntica.
+Entender mercados, instituições e incentivos, construir relacionamentos e comunicar suas competências de forma estratégica, sem abrir mão dos seus valores.
 :::
 :::
 :::
@@ -170,14 +138,8 @@ Isso **não significa abrir mão dos nossos valores para competir**. Significa p
 
 ### <i class="bi bi-stars" aria-hidden="true" style="color:var(--accent);margin-right:.4rem;"></i> Use a IA a seu favor
 
-Mais do que aprender a usar o ChatGPT ou o Claude, a proposta é **incorporar a IA ao seu dia a dia de maneira prática, crítica e consciente**: organizar sua rotina, estruturar projetos, explorar oportunidades e acompanhar seus objetivos.
-
-O ponto aqui é te *"pressionar" um pouco* para acompanhar a velocidade das transformações do mundo de hoje.
+Incorporar a IA de forma prática, crítica e consciente para pesquisar oportunidades, organizar projetos e acompanhar objetivos.
 :::
-
-<br>
-
-Esses dois princípios orientam nosso acompanhamento individual. Podemos trabalhá-los nas reflexões semanais, nos compromissos que estabelecermos juntos e no **Caderno Individual de Trajetória** (**veja abaixo**), conectando reflexão, organização e ação de acordo com suas necessidades.
 
 ## Como funciona
 
@@ -234,7 +196,7 @@ _As ferramentas, atividades e reflexões serão adaptadas às necessidades e aos
 
 ## Para quem é
 
-Para pessoas que estão repensando sua trajetória, considerando uma mudança profissional, explorando oportunidades internacionais ou acadêmicas, ou querendo construir algo próprio. Não é necessário trabalhar com tecnologia ou dados.
+Para pessoas com objetivos acadêmicos ou profissionais que desejam avançar com direcionamento e estão dispostas a investir tempo, energia e recursos no próprio desenvolvimento. Não é necessário trabalhar com tecnologia ou dados.
 
 Não ofereço fórmulas prontas nem garantias de emprego, bolsas ou admissões. A mentoria também não substitui orientação jurídica, migratória ou psicológica especializada.
 
@@ -261,34 +223,20 @@ online | 30 a 60 min
 :::
 :::
 
-Nesta primeira edição, escolhi trabalhar **com apenas cinco pessoas** para dedicar atenção a cada trajetória e oferecer um acompanhamento de qualidade. A metodologia inicial será aperfeiçoada a partir da experiência e das necessidades de cada participante.
-
-### Como será o acompanhamento
-
-Partiremos de um diagnóstico inicial para explorar alternativas, refletir sobre escolhas, analisar caminhos e construir próximos passos concretos. Entre os encontros, poderemos combinar atividades e reflexões de acordo com as necessidades de cada pessoa.
-
-Não se trata de um curso técnico, de uma fórmula pronta ou de uma promessa de resultados profissionais específicos. É um processo de reflexão, orientação e construção de caminhos possíveis, fundamentado na minha experiência acadêmica, profissional, internacional e pessoal.
+Nesta edição piloto, trabalharei com apenas cinco pessoas. Os encontros e as atividades serão adaptados aos objetivos de cada participante.
 
 ### A conversa inicial
 
 A seleção dos participantes será feita a partir de uma conversa inicial, para entendermos se existe alinhamento entre suas necessidades e o que posso oferecer.
 
-Trata-se de um acompanhamento individual pago. O formato completo e o investimento serão apresentados na conversa inicial.
+O formato e o investimento serão apresentados no contato inicial, antes do questionário e do diagnóstico aprofundado.
 
 [Quero conversar sobre a mentoria](https://wa.me/5521970552346?text=Ol%C3%A1%2C%20Caio%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20mentoria.){.btn .btn-primary}
 :::
 
-::: {.mentoria-contact}
-## Cada trajetória é única.
-
-O objetivo não é reproduzir minhas escolhas, mas ajudá-lo a descobrir e construir as suas.
-
-Se essa proposta fizer sentido para você, entre em contato comigo pelo WhatsApp para conversarmos sobre seu momento e o que podemos trabalhar juntos.
-
-[Entre em contato pelo WhatsApp](https://wa.me/5521970552346?text=Ol%C3%A1%2C%20Caio%21%20Gostaria%20de%20saber%20mais%20sobre%20a%20mentoria.){.btn .btn-primary}
+_Cada trajetória é única. O objetivo não é reproduzir minhas escolhas, mas ajudar você a construir as suas._
 
 [Prefere conversar pelo LinkedIn?](https://www.linkedin.com/in/caiovelasco/)
-:::
 
 [← Back to my personal website](../index.qmd)
 :::
