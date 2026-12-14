@@ -7,6 +7,7 @@ project:
     - projects/exam-prep.qmd
   resources:
     - assets/img/flag-*.svg
+    - assets/img/iabestado-logo.webp
 
 website:
   title: "Caio Velasco"
@@ -29,6 +30,8 @@ website:
             href: index.qmd#applications-ai
           - text: "ExamPrep"
             href: projects/exam-prep.qmd
+          - text: IAbestado
+            href: https://iabestado.com.br/
           - text: "---"
           - text: "Data Science & Causal Inference"
             href: index.qmd#data-science
