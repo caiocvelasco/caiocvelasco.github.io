@@ -89,7 +89,7 @@ Mechanical Engineering, graduated *cum laude*.
 
 :::
 
-## Research & Initiatives {#research-initiatives}
+## Research & Independent Initiatives {#research-initiatives}
 
 I am developing two complementary initiatives connecting **AI systems, empirical evidence, rigorous quantitative methods, and policy**.
 
@@ -118,27 +118,44 @@ Developing a course covering **Probability, Statistical Inference and Causal Inf
 :::
 :::
 
-## Quantitative Methods & Applied Research {#selected-projects}
+## Selected Projects {#selected-projects}
 
-My background includes **statistics, econometrics, applied data science, and quantitative research**, with previous projects exploring **causal inference** and **program evaluation**. I remain interested in applying these foundations to **AI evaluation, governance, and public policy**.
+Exploring the intersection of data, technology, quantitative methods and real-world problem-solving.
 
-### Interactive Applications
+### Applications & AI Systems {#applications-ai}
 
-- [**ExamPrep — Interactive Examination Preparation**](projects/exam-prep.qmd): Structured question banks, timed assessments and performance analytics using Python, Shiny and DuckDB. [Source code](https://github.com/caiocvelasco/exam-prep).
+From problem definition to interactive digital products.
 
-### Causal Inference Projects
+```{=html}
+<div class="portfolio-project-grid">
+<article class="portfolio-project-card app"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">Source materials</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">JSONL · validation</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">DuckDB</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">Study · Simulate · Analytics</span></div></div><div class="project-card-body"><span class="card-kicker">INTERACTIVE APPLICATION</span><h4>ExamPrep</h4><p>Structured question banks, timed assessments and performance analytics.</p><div class="project-card-tags"><span>Python</span><span>DuckDB</span><span>Shiny</span><span>AI-assisted curation</span></div><a class="project-card-link" href="projects/exam-prep.html" aria-label="Explore project: ExamPrep">Explore project <span aria-hidden="true">→</span></a></div></article>
+<article class="portfolio-project-card app project-preview-only"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">User needs</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">Adaptive questions</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">AI-assisted evaluation</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">Recommendations</span></div></div><div class="project-card-body"><span class="card-kicker">AI-POWERED APPLICATION</span><h4>Intelligent Decision Support</h4><p>Exploring adaptive questions and AI-assisted product recommendations.</p><div class="project-card-tags"><span>LLMs</span><span>Product design</span><span>MVP</span></div><span class="project-card-pending">Case study in preparation</span></div></article>
+</div>
+```
 
-- [**Customer-Satisfaction Program**](https://github.com/caiocvelasco/project07-venv-causal-inference-difference-in-differences-program-evaluation.git): Examining the impact of a customer-satisfaction initiative with **Difference-in-Differences**.
-- [**Recommendation System Impact**](https://github.com/caiocvelasco/project08-venv-causal-inference-propensity-score-difference-in-differences-program-evaluation.git): Assessing a recommendation system with **Propensity Score Matching and Difference-in-Differences**.
+### Data Science & Causal Inference {#data-science}
 
-## Data & Analytics Engineering
+Applying quantitative methods to evaluate interventions and support decisions.
 
-Selected projects from my professional experience building production data and analytics systems.
+```{=html}
+<div class="portfolio-project-grid">
+<article class="portfolio-project-card ds"><div class="project-thumbnail"><svg viewBox="0 0 300 124" role="img" aria-label="Conceptual difference-in-differences illustration"><path d="M25 9V99H282" stroke="#81908c" fill="none"/><path d="M150 8V99" stroke="#81908c" stroke-dasharray="4 4"/><path d="M30 84L150 65L275 46" stroke="#82919c" stroke-width="2" fill="none"/><path d="M30 63L150 44L275 10" stroke="#427c60" stroke-width="2.5" fill="none"/><path d="M150 44L275 25" stroke="#427c60" stroke-dasharray="4 4" fill="none"/><text x="150" y="115" text-anchor="middle">Intervention · conceptual</text></svg></div><div class="project-card-body"><span class="card-kicker">PROGRAM EVALUATION</span><h4>Customer Satisfaction Program</h4><p>Estimating the effect of a service intervention using a quasi-experimental design.</p><div class="project-card-tags"><span>Difference-in-Differences</span><span>Econometrics</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project07-venv-causal-inference-difference-in-differences-program-evaluation" aria-label="View source code: Customer Satisfaction Program">View source code <span aria-hidden="true">→</span></a></div></article>
+<article class="portfolio-project-card ds"><div class="project-thumbnail"><svg viewBox="0 0 300 124" role="img" aria-label="Conceptual propensity score matching illustration"><text x="75" y="13" text-anchor="middle">Treatment</text><text x="225" y="13" text-anchor="middle">Comparison</text><circle cx="75" cy="30" r="5" fill="#51846a"/><circle cx="225" cy="30" r="5" fill="#8a9aa5"/><path d="M83 30H217" stroke="#83968a" stroke-dasharray="4 3"/><circle cx="75" cy="50" r="5" fill="#51846a"/><circle cx="225" cy="50" r="5" fill="#8a9aa5"/><path d="M83 50H217" stroke="#83968a" stroke-dasharray="4 3"/><circle cx="75" cy="70" r="5" fill="#51846a"/><circle cx="225" cy="70" r="5" fill="#8a9aa5"/><path d="M83 70H217" stroke="#83968a" stroke-dasharray="4 3"/><circle cx="75" cy="90" r="5" fill="#51846a"/><circle cx="225" cy="90" r="5" fill="#8a9aa5"/><path d="M83 90H217" stroke="#83968a" stroke-dasharray="4 3"/><text x="150" y="119" text-anchor="middle">Conceptual matching</text></svg></div><div class="project-card-body"><span class="card-kicker">CAUSAL EVALUATION</span><h4>Recommendation System Impact</h4><p>Combining matching and longitudinal comparisons to evaluate an intervention.</p><div class="project-card-tags"><span>Propensity score matching</span><span>DiD</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project08-venv-causal-inference-propensity-score-difference-in-differences-program-evaluation" aria-label="View source code: Recommendation System Impact">View source code <span aria-hidden="true">→</span></a></div></article>
+</div>
+```
 
-- [**Building a Data Lake (Ingestion):** dbt + DuckDB — Postgres → AWS S3](https://github.com/caiocvelasco/project03-docker-dbt-DuckDB-from-postgres-to-s3-parquet.git)
-- [**Building an Analytical Warehouse (Transformation):** dbt + Snowflake — S3 → Analytical Models](https://github.com/caiocvelasco/project03-docker-dbt-from-s3-parquet-to-Snowflake-external-tables)
-- [**Data Quality & Observability:** Raw Data Validation + CI/CD](https://github.com/caiocvelasco/project09-meltano-s3-dbt-snowflake-observability-ci-cd/tree/main/)
-- [**Historical Data Modeling:** CDC + SCD Type 2 in Snowflake](https://github.com/caiocvelasco/project06-venv-cdc-scd-type-2-stored-procedure-snowflake)
+### Data Engineering & Architecture {#data-engineering}
+
+Building reliable foundations for analytical systems.
+
+```{=html}
+<div class="portfolio-project-grid">
+<article class="portfolio-project-card de"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">PostgreSQL</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">dbt · DuckDB</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">S3 · Parquet</span></div></div><div class="project-card-body"><span class="card-kicker">DATA INGESTION</span><h4>Data Lake &amp; Ingestion</h4><p>Extracting relational data into analytical object storage.</p><div class="project-card-tags"><span>DuckDB</span><span>dbt</span><span>AWS</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project03-docker-dbt-DuckDB-from-postgres-to-s3-parquet" aria-label="View source code: Data Lake &amp; Ingestion">View source code <span aria-hidden="true">→</span></a></div></article>
+<article class="portfolio-project-card de"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">S3 · Parquet</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">Snowflake external tables</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">dbt models</span></div></div><div class="project-card-body"><span class="card-kicker">DATA TRANSFORMATION</span><h4>Analytical Warehouse</h4><p>Transforming stored data into structured analytical models.</p><div class="project-card-tags"><span>Snowflake</span><span>dbt</span><span>SQL</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project03-docker-dbt-from-s3-parquet-to-Snowflake-external-tables" aria-label="View source code: Analytical Warehouse">View source code <span aria-hidden="true">→</span></a></div></article>
+<article class="portfolio-project-card de"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">Source data · Meltano</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">S3 · schema validation</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">GitHub Actions</span></div></div><div class="project-card-body"><span class="card-kicker">PIPELINE RELIABILITY</span><h4>Data Quality &amp; Observability</h4><p>Automated ingestion, schema validation and CI/CD. Warehouse transformation is in progress.</p><div class="project-card-tags"><span>Meltano</span><span>S3</span><span>CI/CD</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project09-meltano-s3-dbt-snowflake-observability-ci-cd" aria-label="View source code: Data Quality &amp; Observability">View source code <span aria-hidden="true">→</span></a></div></article>
+<article class="portfolio-project-card de"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">CDC events</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">Order · deduplicate</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">SCD Type 2</span></div></div><div class="project-card-body"><span class="card-kicker">DIMENSIONAL MODELING</span><h4>Historical Data Modeling</h4><p>Managing changes to records while preserving their history.</p><div class="project-card-tags"><span>Snowflake</span><span>SQL</span><span>CDC</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project06-venv-cdc-scd-type-2-stored-procedure-snowflake" aria-label="View source code: Historical Data Modeling">View source code <span aria-hidden="true">→</span></a></div></article>
+</div>
+```
 
 [See all projects on GitHub →](https://github.com/caiocvelasco)
 
