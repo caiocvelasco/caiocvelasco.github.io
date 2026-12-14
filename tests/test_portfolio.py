@@ -63,6 +63,14 @@ def verify(base, sha=None):
                 expect(page.locator(".journey-current .journey-copy span")).to_have_text("Current focus")
                 expect(page.locator(".governance-card")).to_contain_text("Governance of AI")
                 expect(page.locator(".governance-card")).to_contain_text("AI for Governance")
+                pillars = page.locator(".gov-pillars > div")
+                expect(pillars).to_have_count(2)
+                first, second = [pillar.bounding_box() for pillar in pillars.all()]
+                assert first and second and second["y"] >= first["y"] + first["height"] - 1, "Governance pillars must stack vertically"
+                if width == 1440:
+                    visual = page.locator(".governance-card .governance-thumbnail").bounding_box()
+                    body = page.locator(".governance-card .project-card-body").bounding_box()
+                    assert visual and body and visual["width"] < body["width"], "Governance narrative must be wider"
                 expect(page.locator(".teaching-card")).to_contain_text("WORK IN PROGRESS")
                 teaching_image = page.locator(".teaching-thumbnail img")
                 expect(teaching_image).to_be_visible()
