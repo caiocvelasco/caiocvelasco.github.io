@@ -204,3 +204,10 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
 
 /* Brand artwork for independently owned products. */
 .project-brand-thumbnail{background:#fff;padding:1rem 1.25rem}.project-brand-thumbnail img{display:block;width:min(100%,260px);height:auto;max-height:120px;object-fit:contain}.project-card-body .project-role{font-size:.82rem;color:var(--muted)}
+
+/* Distinguish category navigation from individual project links. */
+#quarto-header .dropdown-menu .dropdown-item { font-weight: 400; }
+#quarto-header .dropdown-menu .dropdown-item[href$="#selected-projects"],
+#quarto-header .dropdown-menu .dropdown-item[href$="#applications-ai"],
+#quarto-header .dropdown-menu .dropdown-item[href$="#data-science"],
+#quarto-header .dropdown-menu .dropdown-item[href$="#data-engineering"] { font-weight: 750; color: var(--ink); }
