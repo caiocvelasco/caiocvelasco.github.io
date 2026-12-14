@@ -1,0 +1,101 @@
+"""Browser acceptance tests against a rendered website or deployed release."""
+import argparse
+import contextlib
+import functools
+import http.server
+import pathlib
+import threading
+from urllib.parse import urljoin, urlsplit
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CATEGORIES = ("selected-projects", "applications-ai", "data-science", "data-engineering")
+TITLES = ("ExamPrep", "IAbestado", "Customer Satisfaction Program",
+          "Recommendation System Impact", "Data Lake & Ingestion",
+          "Analytical Warehouse", "Data Quality & Observability", "Historical Data Modeling")
+
+@contextlib.contextmanager
+def local_site():
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "_site"))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}/"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+def verify(base, sha=None):
+    base = base.rstrip("/") + "/"
+    def url(path=""):
+        result = urljoin(base, path)
+        return result + ("?release=" + sha if sha else "")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            for width, height in [(1440, 1000), (390, 844)]:
+                context = browser.new_context(viewport={"width": width, "height": height},
+                    extra_http_headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+                page = context.new_page()
+                origin = urlsplit(base).netloc
+                page.route("**/*", lambda route: route.continue_() if urlsplit(route.request.url).netloc == origin else route.abort())
+                response = page.goto(url(), wait_until="load")
+                assert response and response.ok, f"Homepage HTTP response: {response}"
+                if sha:
+                    release = context.request.get(url("release.txt"))
+                    assert release.ok and release.text().strip() == sha, "Wrong deployed release"
+                cards = page.locator(".portfolio-project-card")
+                expect(cards).to_have_count(len(TITLES))
+                assert cards.locator("h4").all_text_contents() == list(TITLES)
+                for card in cards.all():
+                    expect(card).to_be_visible()
+                    assert card.evaluate("(e) => e.getBoundingClientRect().width") > 100
+                    assert card.locator(".project-card-link").count() == 1
+                for grid in page.locator(".portfolio-project-grid").all():
+                    assert grid.evaluate("(e) => getComputedStyle(e).display") == "grid"
+                    columns = grid.evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")
+                    assert columns == (2 if width == 1440 else 1), f"Wrong grid columns at {width}: {columns}"
+                logo = page.locator(".project-brand-thumbnail img")
+                expect(logo).to_be_visible()
+                assert logo.evaluate("(e) => e.complete && e.naturalWidth > 0"), "Logo missing or corrupt"
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"Horizontal overflow at {width}"
+                if width == 390:
+                    toggle = page.locator("#quarto-header .navbar-toggler")
+                    if toggle.is_visible():
+                        toggle.click()
+                menu = page.locator("#quarto-header .dropdown-toggle").filter(has_text="Projects")
+                expect(menu).to_be_visible()
+                menu.click()
+                for category in CATEGORIES:
+                    link = page.locator(f'#quarto-header .dropdown-item[href$="#{category}"]')
+                    expect(link).to_be_visible()
+                    assert int(link.evaluate("(e) => getComputedStyle(e).fontWeight")) >= 700, f"Category not bold: {category}"
+                for title in TITLES:
+                    link = page.locator("#quarto-header .dropdown-item").filter(has_text=title)
+                    expect(link).to_be_visible()
+                    assert int(link.evaluate("(e) => getComputedStyle(e).fontWeight")) < 700, f"Project unexpectedly bold: {title}"
+                exam_menu = page.locator("#quarto-header .dropdown-item").filter(has_text="ExamPrep")
+                exam_card = cards.filter(has_text="ExamPrep").locator(".project-card-link")
+                assert exam_menu.evaluate("(e) => e.href") == exam_card.evaluate("(e) => e.href"), "ExamPrep destinations differ"
+                for path, selector in [("projects/exam-prep.html", ".data-model"), ("mentoria/index.html", ".mentoria-layout")]:
+                    response = page.goto(url(path), wait_until="load")
+                    assert response and response.ok, f"Missing page: {path}"
+                    expect(page.locator(selector).first).to_be_visible()
+                print(f"PASS: {width}px — eight cards, grid, logo, menu weights, links, ExamPrep and Mentoria")
+                context.close()
+        finally:
+            browser.close()
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url")
+    parser.add_argument("--sha")
+    args = parser.parse_args()
+    if args.url:
+        verify(args.url, args.sha)
+    else:
+        with local_site() as base:
+            verify(base)
