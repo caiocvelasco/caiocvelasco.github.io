@@ -232,7 +232,7 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
 .featured-project-card .project-thumbnail{height:auto;min-height:230px;border-bottom:0;border-right:1px solid var(--line)}
 .governance-thumbnail{flex-direction:column;gap:.85rem;background:linear-gradient(135deg,#803451,#54273d);color:white;padding:1.2rem!important}
 .gov-brand{font-size:.75rem;letter-spacing:.13em;font-weight:800;text-align:center}
-.gov-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;width:100%}
+.gov-pillars{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;width:100%}
 .gov-pillars>div{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;background:#fff4f8;color:#54273d;border-radius:.5rem;padding:.65rem;line-height:1.3;min-width:0}
 .gov-pillars>div+div{background:#dcece3;color:#294c40}
 .gov-pillars i{font-size:1.2rem}
@@ -247,3 +247,6 @@ main.content { margin: 0 !important; padding: 0 !important; max-width: none !imp
 #quarto-header .dropdown-menu .dropdown-item[href$="#research-initiatives"],
 #quarto-header .dropdown-menu .dropdown-item[href$="#teaching"]{font-weight:750;color:var(--ink)}
 @media(max-width:900px){.education-grid{grid-template-columns:1fr}.portfolio-project-card.featured-project-card{grid-template-columns:1fr}.featured-project-card .project-thumbnail{border-right:0;border-bottom:1px solid var(--line);min-height:190px}}
+
+/* Give the governance narrative more room while keeping its pillars stacked. */
+@media(min-width:901px){.portfolio-project-card.featured-project-card.governance-card{grid-template-columns:minmax(0,35fr) minmax(0,65fr)}}
