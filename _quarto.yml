@@ -7,6 +7,7 @@ project:
     - projects/exam-prep.qmd
   resources:
     - assets/img/flag-*.svg
+    - assets/img/iabestado-logo.webp
 
 website:
   title: "Caio Velasco"
@@ -21,7 +22,34 @@ website:
       - text: Research & Initiatives
         href: index.qmd#research-initiatives
       - text: Projects
-        href: index.qmd#selected-projects
+        menu:
+          - text: All projects
+            href: index.qmd#selected-projects
+          - text: "---"
+          - text: "Applications & AI Systems"
+            href: index.qmd#applications-ai
+          - text: "ExamPrep"
+            href: projects/exam-prep.qmd
+          - text: IAbestado
+            href: https://iabestado.com.br/
+          - text: "---"
+          - text: "Data Science & Causal Inference"
+            href: index.qmd#data-science
+          - text: "Customer Satisfaction Program"
+            href: https://github.com/caiocvelasco/project07-venv-causal-inference-difference-in-differences-program-evaluation
+          - text: "Recommendation System Impact"
+            href: https://github.com/caiocvelasco/project08-venv-causal-inference-propensity-score-difference-in-differences-program-evaluation
+          - text: "---"
+          - text: "Data Engineering & Architecture"
+            href: index.qmd#data-engineering
+          - text: "Data Lake & Ingestion"
+            href: https://github.com/caiocvelasco/project03-docker-dbt-DuckDB-from-postgres-to-s3-parquet
+          - text: "Analytical Warehouse"
+            href: https://github.com/caiocvelasco/project03-docker-dbt-from-s3-parquet-to-Snowflake-external-tables
+          - text: "Data Quality & Observability"
+            href: https://github.com/caiocvelasco/project09-meltano-s3-dbt-snowflake-observability-ci-cd
+          - text: "Historical Data Modeling"
+            href: https://github.com/caiocvelasco/project06-venv-cdc-scd-type-2-stored-procedure-snowflake
       - text: "Mentorship (Brazil)"
         href: mentoria/index.qmd
     right:
