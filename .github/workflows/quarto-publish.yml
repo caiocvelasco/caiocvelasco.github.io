@@ -2,7 +2,7 @@ name: Validate and publish Quarto website
 
 on:
   push:
-    branches: [main, 'fix/portfolio-release-validation']
+    branches: [main, 'fix/portfolio-release-validation', 'feature/homepage-reorganization']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -35,6 +35,13 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > _site/release.txt
       - name: Test generated website in desktop and mobile browsers
         run: python tests/test_portfolio.py
+      - name: Upload review preview (no deployment)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-preview
+          path: _site/
+          if-no-files-found: error
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

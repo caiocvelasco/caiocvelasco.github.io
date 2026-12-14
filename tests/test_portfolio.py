@@ -10,10 +10,10 @@ from urllib.parse import urljoin, urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CATEGORIES = ("selected-projects", "applications-ai", "data-science", "data-engineering")
-TITLES = ("ExamPrep", "IAbestado", "Customer Satisfaction Program",
+CATEGORIES = ("selected-projects", "research-initiatives", "applications-ai", "data-science", "data-engineering", "teaching")
+TITLES = ("AI Governance Lab", "ExamPrep", "IAbestado", "Customer Satisfaction Program",
           "Recommendation System Impact", "Data Lake & Ingestion",
-          "Analytical Warehouse", "Data Quality & Observability", "Historical Data Modeling")
+          "Analytical Warehouse", "Data Quality & Observability", "Historical Data Modeling", "Foundations for Causal Inference")
 
 @contextlib.contextmanager
 def local_site():
@@ -58,6 +58,16 @@ def verify(base, sha=None):
                     assert grid.evaluate("(e) => getComputedStyle(e).display") == "grid"
                     columns = grid.evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")
                     assert columns == (2 if width == 1440 else 1), f"Wrong grid columns at {width}: {columns}"
+                expect(page.locator(".education-card")).to_have_count(2)
+                expect(page.locator(".education-ufrj")).to_contain_text("Global Pre-MBA Leadership Program")
+                expect(page.locator(".journey-current .journey-copy span")).to_have_text("Current focus")
+                expect(page.locator(".governance-card")).to_contain_text("Governance of AI")
+                expect(page.locator(".governance-card")).to_contain_text("AI for Governance")
+                expect(page.locator(".teaching-card")).to_contain_text("WORK IN PROGRESS")
+                teaching_image = page.locator(".teaching-thumbnail img")
+                expect(teaching_image).to_be_visible()
+                assert teaching_image.evaluate("(e) => e.complete && e.naturalWidth > 0"), "Teaching thumbnail missing"
+                assert page.locator(".featured-project-card").count() == 2
                 logo = page.locator(".project-brand-thumbnail img")
                 expect(logo).to_be_visible()
                 assert logo.evaluate("(e) => e.complete && e.naturalWidth > 0"), "Logo missing or corrupt"
@@ -84,7 +94,7 @@ def verify(base, sha=None):
                     response = page.goto(url(path), wait_until="load")
                     assert response and response.ok, f"Missing page: {path}"
                     expect(page.locator(selector).first).to_be_visible()
-                print(f"PASS: {width}px — eight cards, grid, logo, menu weights, links, ExamPrep and Mentoria")
+                print(f"PASS: {width}px — ten cards, education, thumbnails, grid, logo, menu weights, links, ExamPrep and Mentoria")
                 context.close()
         finally:
             browser.close()

@@ -61,7 +61,7 @@ Building on this interdisciplinary background, I am increasingly interested in *
   </div>
   <div class="journey-step journey-current" role="listitem">
     <span class="journey-icon" aria-hidden="true"><i class="bi-shield-check"></i></span>
-    <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus · Development & Evaluation</span></div>
+    <div class="journey-copy"><strong>AI Systems & Governance</strong><span>Current focus</span></div>
   </div>
 </div>
 ```
@@ -70,57 +70,27 @@ Building on this interdisciplinary background, I am increasingly interested in *
 
 ## Education
 
-::: {.academic-panel}
+```{=html}
+<div class="education-grid">
+  <article class="education-card education-ucla"><div class="education-heading"><span class="education-icon" aria-hidden="true"><i class="bi bi-mortarboard"></i></span><div><span class="education-label">UNITED STATES · GRADUATE DEGREE</span><h3>UCLA</h3><p>University of California, Los Angeles</p></div></div><p class="education-degree">Master of Public Policy</p><p class="education-detail">Economics, econometrics and public policy.</p><div class="education-honors"><strong><i class="bi bi-award" aria-hidden="true"></i> Scholarships &amp; fellowships</strong><ul><li><a href="https://fundacaolemann.org.br/en/partners/universities/">Lemann Foundation Scholarship</a></li><li>UCLA Luskin Scholarship</li><li>MPP Alumni Leadership &amp; Fellowship</li></ul></div></article>
+  <article class="education-card education-ufrj"><div class="education-heading"><span class="education-icon" aria-hidden="true"><i class="bi bi-gear"></i></span><div><span class="education-label">BRAZIL · ENGINEERING DEGREE</span><h3>UFRJ</h3><p>Federal University of Rio de Janeiro</p></div></div><p class="education-degree">Mechanical Engineering</p><p class="education-detail"><em>Cum laude</em> · First in class</p><div class="education-honors"><strong><i class="bi bi-award" aria-hidden="true"></i> Scholarships &amp; international programs</strong><ul><li>General Electric Scholarship</li><li>CAPES Scholar · North Carolina State University (one semester, 3.9 GPA)</li><li>Yale School of Management · Global Pre-MBA Leadership Program (2013)</li></ul></div></article>
+</div>
+```
 
-::: {.academic-entry}
-**UCLA — University of California, Los Angeles**  
-Master in Economics & Public Policy. 
-
-- Recipient of the **Lemann Foundation Scholarship**, the **UCLA Luskin Scholarship**, and the **MPP Alumni Leadership & Fellowship**.
-:::
-
-::: {.academic-entry}
-**UFRJ — Federal University of Rio de Janeiro**  
-Mechanical Engineering, graduated *cum laude*. 
-
-- Recipient of the **General Electric Scholarship**.
-- **CAPES Scholar** at North Carolina State University (USA, 1 Semester, 3.9 GPA)
-:::
-
-:::
-
-## Research & Independent Initiatives {#research-initiatives}
-
-I am developing two complementary initiatives connecting **AI systems, empirical evidence, rigorous quantitative methods, and policy**.
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-6}
-::: {.initiative-card}
-<div class="card-kicker">RESEARCH INITIATIVE</div>
-
-### AI Governance Lab
-
-Exploring **AI systems development, human-AI decision-making, governance, and societal impact**, integrating **causal inference, machine learning, and empirical evaluation**.
-
-[Explore AI Governance Lab →](https://aigovernancelab.org/)
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.initiative-card}
-<div class="card-kicker">COURSE & LECTURE NOTES</div>
-
-### Foundations for Causal Inference
-
-Developing a course covering **Probability, Statistical Inference and Causal Inference**, connecting theory with real-world applications.
-
-[Explore Foundations →](https://caiocvelasco.github.io/foundations-for-causal-inference/)
-:::
-:::
-:::
-
-## Selected Projects {#selected-projects}
+## Projects {#selected-projects}
 
 Exploring the intersection of data, technology, quantitative methods and real-world problem-solving.
+
+### AI Governance & Research {#research-initiatives}
+
+```{=html}
+<div class="portfolio-project-grid"><article class="portfolio-project-card featured-project-card governance-card">
+<div class="project-thumbnail governance-thumbnail" role="img" aria-label="AI Governance Lab: Governance of AI and AI for Governance; Learn, Research, Build">
+<div class="gov-brand">AI GOVERNANCE LAB</div>
+<div class="gov-pillars"><div><i class="bi bi-shield-check" aria-hidden="true"></i><strong>Governance of AI</strong><span>Responsible development · regulation · assurance</span></div><div><i class="bi bi-bank" aria-hidden="true"></i><strong>AI for Governance</strong><span>Public institutions · evidence · decision-making</span></div></div>
+<div class="gov-process">LEARN <span>→</span> RESEARCH <span>→</span> BUILD</div>
+</div><div class="project-card-body"><span class="card-kicker">INDEPENDENT RESEARCH &amp; INNOVATION · FOUNDER</span><h4>AI Governance Lab</h4><p>Exploring how AI can be responsibly governed and how it can help institutions address real-world challenges. An early-stage initiative combining research, learning and applied technology development.</p><div class="project-card-tags"><span>AI governance</span><span>Responsible AI</span><span>Empirical evaluation</span><span>Public policy</span></div><a class="project-card-link" href="https://aigovernancelab.org/" target="_blank" rel="noopener noreferrer">Explore AI Governance Lab <span aria-hidden="true">↗</span></a></div></article></div>
+```
 
 ### Applications & AI Systems {#applications-ai}
 
@@ -155,6 +125,12 @@ Building reliable foundations for analytical systems.
 <article class="portfolio-project-card de"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">Source data · Meltano</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">S3 · schema validation</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">GitHub Actions</span></div></div><div class="project-card-body"><span class="card-kicker">PIPELINE RELIABILITY</span><h4>Data Quality &amp; Observability</h4><p>Automated ingestion, schema validation and CI/CD. Warehouse transformation is in progress.</p><div class="project-card-tags"><span>Meltano</span><span>S3</span><span>CI/CD</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project09-meltano-s3-dbt-snowflake-observability-ci-cd" aria-label="View source code: Data Quality &amp; Observability">View source code <span aria-hidden="true">→</span></a></div></article>
 <article class="portfolio-project-card de"><div class="project-thumbnail"><div class="thumb-flow"><span class="thumb-node">CDC events</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">Order · deduplicate</span><span class="thumb-arrow" aria-hidden="true">↓</span><span class="thumb-node">SCD Type 2</span></div></div><div class="project-card-body"><span class="card-kicker">DIMENSIONAL MODELING</span><h4>Historical Data Modeling</h4><p>Managing changes to records while preserving their history.</p><div class="project-card-tags"><span>Snowflake</span><span>SQL</span><span>CDC</span></div><a class="project-card-link" href="https://github.com/caiocvelasco/project06-venv-cdc-scd-type-2-stored-procedure-snowflake" aria-label="View source code: Historical Data Modeling">View source code <span aria-hidden="true">→</span></a></div></article>
 </div>
+```
+
+### Teaching & Quantitative Foundations {#teaching}
+
+```{=html}
+<div class="portfolio-project-grid"><article class="portfolio-project-card featured-project-card teaching-card"><div class="project-thumbnail teaching-thumbnail"><img src="assets/img/foundations-thumbnail.png" alt="Foundations for Causal Inference course artwork"></div><div class="project-card-body"><span class="card-kicker">TEACHING · WORK IN PROGRESS</span><h4>Foundations for Causal Inference</h4><p>Developing a structured course and in-depth lecture notes connecting mathematical foundations, probability, statistical inference, regression and causal inference with real-world applications.</p><div class="project-card-tags"><span>Mathematics</span><span>Probability &amp; statistics</span><span>Econometrics</span><span>Causal inference</span></div><a class="project-card-link" href="https://caiocvelasco.github.io/foundations-for-causal-inference/" target="_blank" rel="noopener noreferrer">Explore Foundations <span aria-hidden="true">↗</span></a></div></article></div>
 ```
 
 [See all projects on GitHub →](https://github.com/caiocvelasco)
