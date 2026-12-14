@@ -1,0 +1,118 @@
+---
+title: "ExamPrep"
+subtitle: "From fragmented learning materials to an interactive assessment system"
+page-layout: article
+toc: true
+toc-depth: 2
+format:
+  html:
+    css: [../styles.css, project-styles.css]
+---
+
+[← Back to projects](../index.qmd#selected-projects)
+
+::: {.project-hero}
+<div class="project-kicker">INDEPENDENT PROJECT · DATA & APPLICATION ENGINEERING · 2026</div>
+
+An independent web application combining structured question banks, timed assessments, objective scoring and performance analytics.
+
+
+```{=html}
+<div class="project-tags"><span>Python</span><span>SQL</span><span>DuckDB</span><span>Shiny</span><span>JSONL</span><span>Data modeling</span><span>Testing</span></div>
+```
+
+
+[Live demonstration](https://caiocvelasco-exam-prep.share.connect.posit.cloud/){.btn .btn-primary} [Source code](https://github.com/caiocvelasco/exam-prep){.btn .btn-outline-secondary}
+:::
+
+## Problem & objective
+
+Learning materials are often scattered across documents and websites. Static exercises make it difficult to organize practice, simulate time pressure and distinguish learning progress from assessment performance.
+
+ExamPrep turns structured exercises into a consistent interactive experience, while keeping the application and data infrastructure lightweight.
+
+## The solution
+
+
+```{=html}
+<div class="architecture-grid"><div class="architecture-node"><i class="bi bi-book" aria-hidden="true"></i><strong>Study</strong><span>Practice with immediate feedback.</span></div><div class="architecture-node"><i class="bi bi-stopwatch" aria-hidden="true"></i><strong>Simulate</strong><span>Timed assessment with deferred feedback.</span></div><div class="architecture-node"><i class="bi bi-bar-chart" aria-hidden="true"></i><strong>Improve</strong><span>Review study accuracy and simulation results.</span></div></div>
+```
+
+
+## End-to-end data workflow
+
+The broader design separates original materials from structured question records and the database used by the application. This makes validation possible before ingestion and avoids coupling the interface to source-document formats.
+
+
+```{=html}
+<div class="architecture-flow"><div class="architecture-layer architecture-bronze"><small>BRONZE · SOURCE MATERIALS</small><strong>Original learning materials</strong><div class="architecture-node"><i class="bi bi-files" aria-hidden="true"></i><strong>Documents, web resources and images</strong><span>Source material kept separate from application data</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Extraction & curation</strong><span>Structured extraction and independent verification</span><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-silver"><small>SILVER · STANDARDIZED DATA</small><strong>Curated question bank</strong><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-filetype-json" aria-hidden="true"></i><strong>JSONL</strong><span>Question records</span></div><div class="architecture-node"><i class="bi bi-images" aria-hidden="true"></i><strong>Assets</strong><span>Figures and passages</span></div><div class="architecture-node"><i class="bi bi-table" aria-hidden="true"></i><strong>Metadata</strong><span>Source tracking</span></div><div class="architecture-node"><i class="bi bi-shield-check" aria-hidden="true"></i><strong>Quality review</strong><span>Review before ingestion</span></div></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Schema validation & ingestion</strong><span>Python · required fields · duplicate IDs</span><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-gold"><small>GOLD · SERVING LAYER</small><strong>DuckDB</strong><div class="architecture-node"><i class="bi bi-database" aria-hidden="true"></i><strong>Questions · sessions · attempts</strong><span>Embedded analytical database</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down-up" aria-hidden="true"></i><strong>Python engine · Shiny application</strong></div>
+<div class="architecture-grid"><div class="architecture-node"><i class="bi bi-book" aria-hidden="true"></i><strong>Study</strong><span>Immediate feedback</span></div><div class="architecture-node"><i class="bi bi-stopwatch" aria-hidden="true"></i><strong>Simulate</strong><span>Timed sessions</span></div><div class="architecture-node"><i class="bi bi-bar-chart" aria-hidden="true"></i><strong>Dashboard</strong><span>Performance analytics</span></div></div></div>
+```
+
+
+*Broader workflow, not the public deployment. Extraction and factual verification require separate curation; fully automated extraction is not claimed. The public demonstration starts with synthetic JSONL and does not distribute original source materials.*
+
+## Public application architecture
+
+A public demo has different requirements from a local study tool. Each visitor receives an isolated temporary database so the application can demonstrate scoring and analytics without retaining a shared history or requiring accounts.
+
+
+```{=html}
+<div class="architecture-flow"><div class="architecture-layer architecture-silver"><small>CLIENT</small><strong>Browser</strong><div class="architecture-node"><i class="bi bi-display" aria-hidden="true"></i><strong>Shiny interface</strong><span>Reactive inputs, feedback and countdown</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down-up" aria-hidden="true"></i><strong>Reactive interaction</strong></div>
+<div class="architecture-layer architecture-neutral"><small>APPLICATION · POSIT CONNECT CLOUD</small><strong>Visitor-specific Shiny session</strong><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-gear" aria-hidden="true"></i><strong>Python engine</strong><span>Selection, validation and scoring</span></div><div class="architecture-node"><i class="bi bi-clock" aria-hidden="true"></i><strong>Server deadline</strong><span>Authoritative assessment timing</span></div></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Read and write session state</strong><span>Synthetic JSONL is validated and ingested into DuckDB</span><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-grid"><div class="architecture-node"><i class="bi bi-filetype-json" aria-hidden="true"></i><strong>Synthetic JSONL</strong><span>Public sample exercises</span></div><div class="architecture-node"><i class="bi bi-database" aria-hidden="true"></i><strong>Temporary DuckDB</strong><span>Visitor-specific questions, sessions and attempts</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Session ends</strong><span>Temporary workspace cleanup</span><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-neutral"><small>LIFECYCLE</small><strong>No retained visitor progress</strong></div></div>
+```
+
+
+The browser updates the countdown display, but the server enforces the deadline. This separates responsive presentation from assessment rules.
+
+## Relational data model
+
+
+```{=html}
+<div class="data-model" aria-label="Questions and sessions each have a logical one-to-many relationship with attempts"><div class="model-parents"><div class="model-table"><strong><i class="bi bi-table" aria-hidden="true"></i> Questions</strong><div><div class="model-field"><code>id</code><span>PK</span></div><div class="model-field"><code>payload</code><span>JSON</span></div></div></div><div class="model-table"><strong><i class="bi bi-table" aria-hidden="true"></i> Sessions</strong><div><div class="model-field"><code>id</code><span>PK</span></div><div class="model-field"><code>mode / section</code><span>VARCHAR</span></div><div class="model-field"><code>started / deadline / finished</code><span>DOUBLE</span></div><div class="model-field"><code>status</code><span>VARCHAR</span></div><div class="model-field"><code>items</code><span>JSON</span></div></div></div></div><div class="model-connector"><svg viewBox="0 0 400 68" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0 V24 H300 V0 M200 24 V60 M194 53 L200 60 L206 53" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="111" y="15">1</text><text x="279" y="15">1</text><text x="212" y="53">many</text></svg></div><div class="model-child"><div class="model-table"><strong><i class="bi bi-table" aria-hidden="true"></i> Attempts</strong><div><div class="model-field"><code>session_id</code><span>Composite PK</span></div><div class="model-field"><code>question_id</code><span>Composite PK</span></div><div class="model-field"><code>response</code><span>VARCHAR</span></div><div class="model-field"><code>correct</code><span>BOOLEAN</span></div><div class="model-field"><code>submitted</code><span>DOUBLE</span></div><div class="model-field"><code>elapsed</code><span>DOUBLE</span></div></div></div></div></div>
+```
+
+
+The grain of **attempts** is one saved response per question per session. The composite primary key prevents duplicate responses at that grain and allows answer revision to replace the previous saved value. Keeping questions, sessions and attempts separate supports reuse of questions and session-level scoring. Relationships are logical; foreign keys are not enforced in the current schema.
+
+## Engineering decisions
+
+| Decision | Problem addressed |
+|---|---|
+| JSONL question records | Standardizes exercises independently of the application interface. |
+| Embedded DuckDB | Supports SQL analytics without operating a separate database service. |
+| Separate study and simulation metrics | Avoids treating learning practice as equivalent to timed assessment. |
+| Server-enforced deadline | Prevents assessment rules from depending solely on a browser timer. |
+| Temporary visitor database | Isolates public sessions without persistent accounts. |
+| Synthetic exercises | Demonstrates functionality without distributing restricted materials. |
+| Regression tests | Makes engine behavior verifiable as code changes. |
+
+## Implemented outputs
+
+
+```{=html}
+<div class="project-metrics"><div><strong>21</strong><span>Unique synthetic exercises</span></div><div><strong>42</strong><span>Mode-specific records</span></div><div><strong>3</strong><span>Question selection policies</span></div></div>
+```
+
+
+The public demonstration provides study feedback, timed simulations, objective scoring, answer revision, separate performance analytics and confirmed progress reset. The repository includes an independent regression suite. These are implemented capabilities, not evidence of improved learning outcomes.
+
+## Limitations
+
+Synthetic exercises are not calibrated to official exam difficulty. Written answers require manual review. Public progress is discarded at session end; persistent accounts and recovery are outside the demo scope.
+
+## Links
+
+[Live demonstration](https://caiocvelasco-exam-prep.share.connect.posit.cloud/) · [Public source code](https://github.com/caiocvelasco/exam-prep) · [Architecture documentation](https://github.com/caiocvelasco/exam-prep/blob/main/architecture.qmd)
+
+ExamPrep is independent and not affiliated with any examination authority.

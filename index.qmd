@@ -122,6 +122,10 @@ Developing a course covering **Probability, Statistical Inference and Causal Inf
 
 My background includes **statistics, econometrics, applied data science, and quantitative research**, with previous projects exploring **causal inference** and **program evaluation**. I remain interested in applying these foundations to **AI evaluation, governance, and public policy**.
 
+### Interactive Applications
+
+- [**ExamPrep — Interactive Examination Preparation**](projects/exam-prep.qmd): Structured question banks, timed assessments and performance analytics using Python, Shiny and DuckDB. [Source code](https://github.com/caiocvelasco/exam-prep).
+
 ### Causal Inference Projects
 
 - [**Customer-Satisfaction Program**](https://github.com/caiocvelasco/project07-venv-causal-inference-difference-in-differences-program-evaluation.git): Examining the impact of a customer-satisfaction initiative with **Difference-in-Differences**.

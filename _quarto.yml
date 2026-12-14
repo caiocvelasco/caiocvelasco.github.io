@@ -4,6 +4,7 @@ project:
   render:
     - index.qmd
     - mentoria/index.qmd
+    - projects/exam-prep.qmd
   resources:
     - assets/img/flag-*.svg
 
