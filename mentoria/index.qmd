@@ -85,7 +85,7 @@ seguidores no LinkedIn
 :::
 :::
 
-<details>
+<details open>
 <summary>Conheça minha trajetória em etapas</summary>
 
 <div class="mentoria-timeline">
@@ -105,40 +105,6 @@ seguidores no LinkedIn
 ## O lado humano
 
 Acredito que ouvir, compreender o contexto de cada pessoa e compartilhar experiências com empatia são partes essenciais da mentoria.
-:::
-
-## Dois princípios que orientam a mentoria
-
-Dois princípios orientam nosso trabalho: criar condições para avançar e entender como as oportunidades funcionam.
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker" style="display:flex;align-items:center;justify-content:space-between;"><i class="bi bi-house-door" aria-hidden="true" style="font-size:1.4rem;"></i><span>01</span></div>
-
-### Estruturar a casa
-
-Organizar rotina, saúde, atividade física, finanças e prioridades para transformar intenções em ações sustentáveis.
-
-:::
-:::
-::: {.g-col-12 .g-col-md-6}
-::: {.mentoria-card}
-<div class="card-kicker" style="display:flex;align-items:center;justify-content:space-between;"><i class="bi bi-compass" aria-hidden="true" style="font-size:1.4rem;"></i><span>02</span></div>
-
-### Play the Game
-
-Entender mercados, instituições e incentivos, construir relacionamentos e comunicar suas competências de forma estratégica, sem abrir mão dos seus valores.
-:::
-:::
-:::
-
-::: {.mentoria-card style="margin-top:1rem; background:var(--wash); box-shadow:none;"}
-<div class="card-kicker">FERRAMENTA TRANSVERSAL</div>
-
-### <i class="bi bi-stars" aria-hidden="true" style="color:var(--accent);margin-right:.4rem;"></i> Use a IA a seu favor
-
-Incorporar a IA de forma prática, crítica e consciente para pesquisar oportunidades, organizar projetos e acompanhar objetivos.
 :::
 
 ## Como funciona
