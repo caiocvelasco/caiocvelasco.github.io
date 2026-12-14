@@ -8,6 +8,7 @@ project:
   resources:
     - assets/img/flag-*.svg
     - assets/img/iabestado-logo.webp
+    - assets/img/foundations-thumbnail.png
 
 website:
   title: "Caio Velasco"
@@ -19,12 +20,15 @@ website:
     left:
       - text: About
         href: index.qmd#about
-      - text: Research & Initiatives
-        href: index.qmd#research-initiatives
       - text: Projects
         menu:
           - text: All projects
             href: index.qmd#selected-projects
+          - text: "---"
+          - text: "AI Governance & Research"
+            href: index.qmd#research-initiatives
+          - text: AI Governance Lab
+            href: https://aigovernancelab.org/
           - text: "---"
           - text: "Applications & AI Systems"
             href: index.qmd#applications-ai
@@ -50,6 +54,11 @@ website:
             href: https://github.com/caiocvelasco/project09-meltano-s3-dbt-snowflake-observability-ci-cd
           - text: "Historical Data Modeling"
             href: https://github.com/caiocvelasco/project06-venv-cdc-scd-type-2-stored-procedure-snowflake
+          - text: "---"
+          - text: "Teaching & Quantitative Foundations"
+            href: index.qmd#teaching
+          - text: Foundations for Causal Inference
+            href: https://caiocvelasco.github.io/foundations-for-causal-inference/
       - text: "Mentorship (Brazil)"
         href: mentoria/index.qmd
     right:

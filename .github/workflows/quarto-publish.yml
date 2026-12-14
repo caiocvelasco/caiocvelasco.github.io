@@ -1,39 +1,60 @@
-name: Publish Quarto website to GitHub Pages
+name: Validate and publish Quarto website
 
 on:
   push:
+    branches: [main, 'fix/portfolio-release-validation', 'feature/homepage-reorganization']
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: quarto-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout site source
-        uses: actions/checkout@v4
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      - name: Render site
-        run: quarto render
-      - name: Disable Jekyll processing
-        run: touch _site/.nojekyll
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Render site from clean checkout
+        run: |
+          rm -rf _site
+          quarto render
+          touch _site/.nojekyll
+          printf '%s\n' "$GITHUB_SHA" > _site/release.txt
+      - name: Test generated website in desktop and mobile browsers
+        run: python tests/test_portfolio.py
+      - name: Upload review preview (no deployment)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-preview
+          path: _site/
+          if-no-files-found: error
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -41,3 +62,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify live release in desktop and mobile browsers
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if python tests/test_portfolio.py --url https://caiocvelasco.github.io/ --sha "$GITHUB_SHA"; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1

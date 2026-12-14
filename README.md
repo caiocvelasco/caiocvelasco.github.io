@@ -1,21 +1,16 @@
 # Caio Velasco — Personal Website
 
-Personal portfolio built with [Quarto](https://quarto.org/).
+Personal portfolio built with [Quarto](https://quarto.org/). Production source is `main`, deployed via GitHub Actions to GitHub Pages. The old Jekyll source is preserved in `backup-jekyll-2026`.
 
 ## Edit and preview
 
 ```bash
-git switch quarto-redesign
+git switch feature/homepage-reorganization
 quarto preview
 ```
 
-Edit `index.qmd` for content, `styles.css` for appearance, and `_quarto.yml` for site settings.
+Edit `index.qmd` for content, `styles.css` for appearance, and `_quarto.yml` for navigation and render configuration. See [case study standards](projects/README.md).
 
-The preview GitHub Actions workflow builds the site but **does not deploy it**. The live website remains on `main` until a separately planned publishing migration.
+Preview branches do not deploy. The validation workflow renders the site, runs desktop and mobile browser tests, and uploads a review artifact. On main only it deploys and checks the live release. Do not merge preview work until approved.
 
-## Publishing safety
-
-- `main`: existing live Jekyll source
-- `backup-jekyll-2026`: original backup
-- `quarto-redesign`: Quarto development
-- Do not switch GitHub Pages deployment settings before auditing existing project-site URLs.
+For current implementation and pending tasks see [PROJECT_STATE.md](PROJECT_STATE.md).
