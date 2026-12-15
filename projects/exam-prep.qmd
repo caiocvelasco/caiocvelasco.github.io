@@ -71,33 +71,26 @@ The broader architecture separates locally stored original materials from the cu
 
 ### Preparation, ingestion and serving
 
-**Bronze → Silver.** Original PDFs, documents and other permitted materials are retained locally. Extraction recovers heterogeneous text, figures, tables, reading passages and answers with Python and ChatGPT-assisted document interpretation. Standardization maps content and provenance into a common, flexible question schema. Curation requires human checks of source fidelity, answer validity, completeness, relevance and duplicates; problematic items are quarantined rather than ingested. Source catalogs, validation reports, duplicate tracking and quarantine support this process. A fully automated orchestration pipeline is not claimed.
-
-**Silver → DuckDB.** JSONL records hold standardized questions, answers and metadata; referenced external assets hold figures, passages and visual answer options. Deterministic Python validates the entire batch, including relevant local references, before insertion. DuckDB then inserts the batch within an explicit transaction (`BEGIN` / `COMMIT`), rather than committing each row independently. The `questions` table uses the question ID as its primary key, and `ON CONFLICT DO NOTHING` makes repeated ingestion idempotent at that grain: an existing ID is skipped, not overwritten. This does not identify equivalent content with different IDs, nor does it update a corrected question under an existing ID. Content-level duplicate detection belongs to upstream curation; systematic cross-batch deduplication remains a proposed improvement.
-
-**One database for two workloads.** DuckDB is primarily an analytical database, but its transactional capabilities are sufficient for this personal, single-user demonstration. The same database supports OLTP (creating sessions, saving responses and replacing saved answers) and OLAP (performance aggregation, accuracy and dashboard queries). The principal tables are `questions`, `sessions` and `attempts`. This avoids unnecessary separation of operational and analytical infrastructure. Public visitors each receive their own temporary database, not a shared multi-user operational database.
+- **Bronze → Silver:** Human- and ChatGPT-assisted extraction, standardization and curation of local sources into JSONL and referenced assets.
+- **Ingestion:** Deterministic full-batch validation followed by transactional insertion into DuckDB.
+- **Idempotency:** Primary key + `ON CONFLICT DO NOTHING` skips existing IDs without overwriting; content-level deduplication is a separate upstream responsibility.
+- **Serving:** One embedded DuckDB database supports both OLTP and OLAP, avoiding separate infrastructure for a single-user application.
 
 ### Lightweight semantic layer
 
-The current Python engine already centralizes several metric calculations through reusable Python methods and SQL queries. This is a lightweight, code-based analytics layer, not an enterprise semantic platform. It connects DuckDB to the dashboard while leaving operational study and simulation transactions on their own path.
-
-| Metric | Meaning / implementation status |
-|---|---|
-| Accuracy | Implemented: correct objective responses divided by scored study responses; simulation scoring instead uses all selected objective questions, including unanswered ones. |
-| Questions answered | Implemented as saved attempt records at the question/session grain; distinguish from distinct questions answered across sessions. |
-| Section performance | Implemented: study response counts and accuracy grouped by section; simulation results are evaluated separately. |
-| Completion rate | Proposed explicit definition: answered items divided by selected items in a session; distinguish from session completion status. |
-| Coverage | Proposed explicit definition: distinct eligible questions answered divided by eligible question-bank size, scoped by mode and section. Current bank summaries provide counts by section and origin. |
-
-A future formalization could document these definitions, denominators, filters and null-handling rules in `metrics.yaml`, with reusable Python/SQL logic in `metrics.py`. These filenames are illustrative; separate semantic-layer files have not been implemented.
+- **Implemented:** Reusable Python/SQL calculations for saved attempts, accuracy and section performance. Simulation scoring includes unanswered objective questions; study accuracy does not.
+- **Proposed:** Explicit completion rate (answered / selected items) and coverage (distinct eligible questions answered / eligible question bank).
+- **Next step:** Centralize metric definitions in `metrics.yaml` and reusable logic in `metrics.py`; these are illustrative, not implemented files.
 
 ## AI Governance
 
-AI assists upstream preparation and document interpretation, not live scoring, question selection or dashboard calculations. Human review remains required before AI-assisted content is accepted. Source traceability, answer verification, quarantine and privacy controls help reduce extraction errors, unsupported answers and accidental disclosure. Restricted materials and personal study records remain private; the public application uses synthetic examples and discards visitor progress when the session ends.
+- **AI upstream only:** ChatGPT assists document interpretation; deployed selection, scoring and analytics use deterministic Python/SQL, with no LLM integration.
+- **Human oversight:** Source traceability, answer verification, duplicate review and quarantine mitigate extraction risks.
+- **Privacy:** Restricted materials and personal study records stay private; the demo uses synthetic questions and discards visitor progress.
 
 ### Illustrative AI inventory
 
-A lightweight inventory makes the AI use case, boundaries and controls explicit. This is an example of governance documentation, not a formal compliance assessment or certification.
+Illustrative governance record, not a formal compliance assessment or certification.
 
 ```yaml
 use_case: Question-bank preparation
@@ -131,7 +124,7 @@ These are proposed extensions, not deployed functionality.
 
 ## Public application architecture
 
-A public demo has different requirements from a local study tool. No LLM API or inference is integrated into the deployed application; selection, timing, scoring and analytics are deterministic. Each visitor receives an isolated temporary database so the application can demonstrate scoring and analytics without retaining a shared history or requiring accounts.
+Each public visitor receives an isolated, temporary DuckDB database; no accounts, shared history or integrated LLM inference.
 
 
 ```{=html}
@@ -145,7 +138,7 @@ A public demo has different requirements from a local study tool. No LLM API or 
 ```
 
 
-The browser updates the countdown display, but the server enforces the deadline. This separates responsive presentation from assessment rules.
+**Timing:** Browser countdown, server-enforced deadline.
 
 ## Relational data model
 
@@ -155,22 +148,17 @@ The browser updates the countdown display, but the server enforces the deadline.
 ```
 
 
-The grain of **attempts** is one saved response per question per session. The composite primary key prevents duplicate responses at that grain and allows answer revision to replace the previous saved value. Keeping questions, sessions and attempts separate supports reuse of questions and session-level scoring. Relationships are logical; foreign keys are not enforced in the current schema.
+- **Grain:** One saved response per question per session.
+- **Composite primary key:** Prevents duplicate attempts and supports answer revision.
+- **Relationships:** Logical one-to-many relationships; foreign keys are not enforced.
 
 ## Engineering decisions
 
-| Decision | Problem addressed |
-|---|---|
-| JSONL question records | Standardizes exercises independently of the application interface. |
-| Transactional, idempotent ingestion | Validate the batch before writing; group inserts in one transaction and skip existing question IDs. |
-| Embedded DuckDB | Supports operational transactions and SQL analytics in one database for this single-user design. |
-| Reusable metric logic | Centralizes existing Python/SQL calculations; a dedicated metric-definition file is a proposed refinement. |
-| Human-reviewed AI assistance | Keeps AI-assisted document interpretation upstream, separate from deterministic runtime behavior. |
-| Separate study and simulation metrics | Avoids treating learning practice as equivalent to timed assessment. |
-| Server-enforced deadline | Prevents assessment rules from depending solely on a browser timer. |
-| Temporary visitor database | Isolates public sessions without persistent accounts. |
-| Synthetic exercises | Demonstrates functionality without distributing restricted materials. |
-| Regression tests | Makes engine behavior verifiable as code changes. |
+- **Data reliability:** Standardized JSONL, transactional ingestion and ID-level idempotency.
+- **Lightweight infrastructure:** Embedded DuckDB for operational and analytical workloads.
+- **Assessment integrity:** Separate study/simulation metrics and server-enforced deadlines.
+- **Responsible AI and privacy:** Human-reviewed upstream AI assistance, synthetic demo data and isolated visitor sessions.
+- **Maintainability:** Reusable metric logic and regression tests.
 
 ## Implemented outputs
 
@@ -180,11 +168,15 @@ The grain of **attempts** is one saved response per question per session. The co
 ```
 
 
-The public demonstration provides study feedback, timed simulations, objective scoring, answer revision, separate performance analytics and confirmed progress reset. The repository includes an independent regression suite. These are implemented capabilities, not evidence of improved learning outcomes.
+- Study feedback, timed simulations, objective scoring and answer revision.
+- Separate performance analytics, confirmed progress reset and regression tests.
+- Implemented functionality, not evidence of improved learning outcomes.
 
 ## Limitations
 
-Synthetic exercises are not calibrated to official exam difficulty. Written answers require manual review. Public progress is discarded at session end; persistent accounts and recovery are outside the demo scope.
+- Synthetic exercises are not calibrated to official exam difficulty.
+- Written answers require manual review.
+- No persistent accounts or progress recovery in the public demo.
 
 ## Links
 
