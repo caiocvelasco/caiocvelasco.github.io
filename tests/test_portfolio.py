@@ -103,6 +103,12 @@ def verify(base, sha=None):
                     assert response and response.ok, f"Missing page: {path}"
                     expect(page.locator(selector).first).to_be_visible()
                     if path.startswith("projects/"):
+                        screenshot = page.locator(".project-hero-image")
+                        expect(screenshot).to_be_visible()
+                        assert screenshot.evaluate("(e) => e.complete && e.naturalWidth > 0"), "ExamPrep hero screenshot missing"
+                        demo = page.locator(".project-hero-actions .btn-primary")
+                        expect(demo).to_be_visible()
+                        assert demo.get_attribute("href") == "https://caiocvelasco-exam-prep.share.connect.posit.cloud/"
                         flow = page.locator(".examprep-workflow")
                         expect(flow).to_be_visible()
                         expect(flow.locator(".architecture-silver .architecture-node")).to_have_count(2)
