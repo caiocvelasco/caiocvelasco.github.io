@@ -22,7 +22,16 @@ An independent web application combining structured question banks, timed assess
 ```
 
 
-[Live demonstration](https://caiocvelasco-exam-prep.share.connect.posit.cloud/){.btn .btn-primary} [Source code](https://github.com/caiocvelasco/exam-prep){.btn .btn-outline-secondary}
+```{=html}
+<figure class="project-hero-media">
+  <img src="../assets/img/examprep-study-screenshot.webp" alt="ExamPrep study interface with exercise type and subject selection alongside the study session panel" class="project-hero-image" width="1040" height="682">
+  <figcaption>ExamPrep · Study mode</figcaption>
+</figure>
+<div class="project-hero-actions">
+  <a href="https://caiocvelasco-exam-prep.share.connect.posit.cloud/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live demonstration <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+  <a href="https://github.com/caiocvelasco/exam-prep" class="btn btn-outline-secondary" target="_blank" rel="noopener noreferrer">Source code</a>
+</div>
+```
 :::
 
 ## Problem & objective
