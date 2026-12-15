@@ -9,6 +9,7 @@ project:
     - assets/img/flag-*.svg
     - assets/img/iabestado-logo.webp
     - assets/img/foundations-thumbnail.png
+    - assets/img/examprep-study-screenshot.webp
 
 website:
   title: "Caio Velasco"

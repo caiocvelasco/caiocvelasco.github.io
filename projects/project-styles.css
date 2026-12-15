@@ -26,3 +26,22 @@
 .project-metrics>div{border:1px solid #dce2e7;border-radius:9px;padding:1rem;display:flex;flex-direction:column;text-align:center}
 .project-metrics strong{font-size:1.9rem;color:#263640}.project-metrics span{font-size:.85rem}
 @media(max-width:480px){.project-metrics{grid-template-columns:1fr}.model-field{font-size:.72rem}.model-table>div{padding:.35rem}.model-table>strong{padding:.4rem;font-size:.85rem}}
+
+/* ExamPrep workflow extensions; keep existing case-study palette and spacing. */
+.examprep-workflow .architecture-layer > .architecture-node{width:100%}
+.workflow-artifacts{width:100%;border:1px dashed #aab8c1;border-radius:8px;padding:.6rem .8rem;display:flex;flex-direction:column;gap:.15rem;font-size:.8rem;color:#52616b;background:#ffffff80}
+.workflow-tables{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;width:100%}
+.workflow-tables code{background:#fff;border:1px solid #e0e5e9;border-radius:5px;padding:.25rem .6rem;color:#263640}
+.workflow-serving-paths{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin:0}
+.workflow-serving-path{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.workflow-serving-path>.architecture-node:last-child{margin-top:auto}
+.workflow-detail{font-size:.8rem;color:#52616b;overflow-wrap:anywhere}
+@media(max-width:600px){.workflow-serving-paths{grid-template-columns:1fr}}
+
+/* Product screenshot and demo actions in the case-study hero. */
+.project-hero-media{margin:1.25rem 0 1rem}
+.project-hero-image{display:block;width:100%;height:auto;border:1px solid #dce2e7;border-radius:12px;box-shadow:0 6px 20px rgba(25,53,83,.07);background:#fff}
+.project-hero-media figcaption{font-size:.78rem;color:#52616b;margin-top:.4rem;text-align:center}
+.project-hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.5rem}
+.project-hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+@media(max-width:480px){.project-hero-actions .btn{flex:1 1 auto}}

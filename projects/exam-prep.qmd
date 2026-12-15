@@ -22,7 +22,16 @@ An independent web application combining structured question banks, timed assess
 ```
 
 
-[Live demonstration](https://caiocvelasco-exam-prep.share.connect.posit.cloud/){.btn .btn-primary} [Source code](https://github.com/caiocvelasco/exam-prep){.btn .btn-outline-secondary}
+```{=html}
+<figure class="project-hero-media">
+  <img src="../assets/img/examprep-study-screenshot.webp" alt="ExamPrep study interface with exercise type and subject selection alongside the study session panel" class="project-hero-image" width="1040" height="682">
+  <figcaption>ExamPrep · Study mode</figcaption>
+</figure>
+<div class="project-hero-actions">
+  <a href="https://caiocvelasco-exam-prep.share.connect.posit.cloud/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live demonstration <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+  <a href="https://github.com/caiocvelasco/exam-prep" class="btn btn-outline-secondary" target="_blank" rel="noopener noreferrer">Source code</a>
+</div>
+```
 :::
 
 ## Problem & objective
@@ -41,25 +50,81 @@ ExamPrep turns structured exercises into a consistent interactive experience, wh
 
 ## End-to-end data workflow
 
-The broader design separates original materials from structured question records and the database used by the application. This makes validation possible before ingestion and avoids coupling the interface to source-document formats.
-
+The broader architecture separates locally stored original materials from the curated question bank and the database used by the application. Bronze, Silver and Gold are logical architectural layers that describe stages of data refinement and serving, not physical database schemas. Upstream preparation is human- and ChatGPT-assisted; the running application uses deterministic Python and SQL, with no integrated LLM API or automated LLM inference.
 
 ```{=html}
-<div class="architecture-flow"><div class="architecture-layer architecture-bronze"><small>BRONZE · SOURCE MATERIALS</small><strong>Original learning materials</strong><div class="architecture-node"><i class="bi bi-files" aria-hidden="true"></i><strong>Documents, web resources and images</strong><span>Source material kept separate from application data</span></div></div>
-<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Extraction & curation</strong><span>Structured extraction and independent verification</span><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
-<div class="architecture-layer architecture-silver"><small>SILVER · STANDARDIZED DATA</small><strong>Curated question bank</strong><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-filetype-json" aria-hidden="true"></i><strong>JSONL</strong><span>Question records</span></div><div class="architecture-node"><i class="bi bi-images" aria-hidden="true"></i><strong>Assets</strong><span>Figures and passages</span></div><div class="architecture-node"><i class="bi bi-table" aria-hidden="true"></i><strong>Metadata</strong><span>Source tracking</span></div><div class="architecture-node"><i class="bi bi-shield-check" aria-hidden="true"></i><strong>Quality review</strong><span>Review before ingestion</span></div></div></div>
-<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Schema validation & ingestion</strong><span>Python · required fields · duplicate IDs</span><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
-<div class="architecture-layer architecture-gold"><small>GOLD · SERVING LAYER</small><strong>DuckDB</strong><div class="architecture-node"><i class="bi bi-database" aria-hidden="true"></i><strong>Questions · sessions · attempts</strong><span>Embedded analytical database</span></div></div>
-<div class="architecture-connector"><i class="bi bi-arrow-down-up" aria-hidden="true"></i><strong>Python engine · Shiny application</strong></div>
-<div class="architecture-grid"><div class="architecture-node"><i class="bi bi-book" aria-hidden="true"></i><strong>Study</strong><span>Immediate feedback</span></div><div class="architecture-node"><i class="bi bi-stopwatch" aria-hidden="true"></i><strong>Simulate</strong><span>Timed sessions</span></div><div class="architecture-node"><i class="bi bi-bar-chart" aria-hidden="true"></i><strong>Dashboard</strong><span>Performance analytics</span></div></div></div>
+<div class="architecture-flow examprep-workflow" aria-label="ExamPrep data workflow from original sources through curation, DuckDB, operational application and analytical semantic layer">
+<div class="architecture-layer architecture-bronze"><small>BRONZE · RAW SOURCES</small><strong>Locally stored original materials</strong><div class="architecture-node"><i class="bi bi-files" aria-hidden="true"></i><strong>PDFs · documents · permitted source materials</strong><span>Original files retained privately for provenance and review</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-neutral"><small>PRE-INGESTION · HUMAN &amp; CHATGPT-ASSISTED</small><strong>Extraction, standardization &amp; curation</strong><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><strong>Extraction</strong><span>Python and ChatGPT-assisted interpretation of text, images, tables, passages and answers</span></div><div class="architecture-node"><i class="bi bi-braces" aria-hidden="true"></i><strong>Standardization</strong><span>Map content and metadata into a flexible question schema</span></div><div class="architecture-node"><i class="bi bi-shield-check" aria-hidden="true"></i><strong>Curation</strong><span>Check fidelity, answers, completeness, relevance and duplicates; quarantine problematic items</span></div></div><div class="workflow-artifacts"><strong>Supporting artifacts</strong><span>Source catalog · Validation reports · Duplicate tracking · Quarantine</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-silver"><small>SILVER · CURATED QUESTION BANK</small><strong>Standardized, reviewed data</strong><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-filetype-json" aria-hidden="true"></i><strong>JSONL</strong><span>Questions, answers, provenance and metadata</span></div><div class="architecture-node"><i class="bi bi-images" aria-hidden="true"></i><strong>Assets</strong><span>External figures, reading passages and visual answer options referenced by records</span></div></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-neutral workflow-ingestion"><small>INGESTION · DETERMINISTIC PYTHON &amp; SQL</small><strong>Validated, transactional and idempotent</strong><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-shield-check" aria-hidden="true"></i><strong>Schema validation</strong><span>Validate the full batch and referenced assets before insertion</span></div><div class="architecture-node"><i class="bi bi-database-check" aria-hidden="true"></i><strong>Transactional batch insertion</strong><span>One transaction per batch</span></div><div class="architecture-node"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><strong>Question-ID idempotency</strong><span>Primary key · <code>ON CONFLICT DO NOTHING</code></span></div></div><div class="workflow-artifacts"><strong>Different guarantees</strong><span>Ingestion prevents duplicate IDs; upstream curation addresses duplicate content.</span></div></div>
+<div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+<div class="architecture-layer architecture-gold"><small>GOLD / SERVING · DUCKDB</small><strong>One embedded database, two workloads</strong><div class="workflow-tables"><code>questions</code><code>sessions</code><code>attempts</code></div><div class="architecture-grid"><div class="architecture-node"><i class="bi bi-database-add" aria-hidden="true"></i><strong>OLTP · Operational</strong><span>Create sessions, save responses and revise answers</span></div><div class="architecture-node"><i class="bi bi-bar-chart" aria-hidden="true"></i><strong>OLAP · Analytical</strong><span>Aggregate performance, calculate accuracy and query dashboard metrics</span></div></div></div>
+<div class="architecture-grid workflow-serving-paths"><div class="workflow-serving-path"><div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Operational path</strong><span>Deterministic Python engine ↔ DuckDB</span></div><div class="architecture-node"><i class="bi bi-book" aria-hidden="true"></i><strong>Study &amp; simulate</strong><span>Shiny interface · feedback · timed assessments</span></div></div><div class="workflow-serving-path"><div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i><strong>Analytical path</strong></div><div class="architecture-layer architecture-neutral"><small>SEMANTIC LAYER · LIGHTWEIGHT</small><strong>Shared metric meanings</strong><span class="workflow-detail">Current: reusable Python / SQL engine logic<br>Proposed: <code>metrics.yaml</code> + <code>metrics.py</code></span></div><div class="architecture-connector"><i class="bi bi-arrow-down" aria-hidden="true"></i></div><div class="architecture-node"><i class="bi bi-bar-chart" aria-hidden="true"></i><strong>Dashboard &amp; analytics</strong><span>Accuracy · answered questions · section performance · completion · coverage</span></div></div></div>
+</div>
 ```
 
+*Broader private preparation workflow, not the public deployment. The public demo starts with synthetic JSONL and does not distribute original materials or personal study records. Supporting artifacts describe the curation workflow; they are not additional Silver data components.*
 
-*Broader workflow, not the public deployment. Extraction and factual verification require separate curation; fully automated extraction is not claimed. The public demonstration starts with synthetic JSONL and does not distribute original source materials.*
+### Preparation, ingestion and serving
+
+- **Bronze → Silver:** Human- and ChatGPT-assisted extraction, standardization and curation of local sources into JSONL and referenced assets.
+- **Ingestion:** Deterministic full-batch validation followed by transactional insertion into DuckDB.
+- **Idempotency:** Primary key + `ON CONFLICT DO NOTHING` skips existing IDs without overwriting; content-level deduplication is a separate upstream responsibility.
+- **Serving:** One embedded DuckDB database supports both OLTP and OLAP, avoiding separate infrastructure for a single-user application.
+
+### Lightweight semantic layer
+
+- **Implemented:** Reusable Python/SQL calculations for saved attempts, accuracy and section performance. Simulation scoring includes unanswered objective questions; study accuracy does not.
+- **Proposed:** Explicit completion rate (answered / selected items) and coverage (distinct eligible questions answered / eligible question bank).
+- **Next step:** Centralize metric definitions in `metrics.yaml` and reusable logic in `metrics.py`; these are illustrative, not implemented files.
+
+## AI Governance
+
+- **AI upstream only:** ChatGPT assists document interpretation; deployed selection, scoring and analytics use deterministic Python/SQL, with no LLM integration.
+- **Human oversight:** Source traceability, answer verification, duplicate review and quarantine mitigate extraction risks.
+- **Privacy:** Restricted materials and personal study records stay private; the demo uses synthetic questions and discards visitor progress.
+
+### Illustrative AI inventory
+
+Illustrative governance record, not a formal compliance assessment or certification.
+
+```yaml
+use_case: Question-bank preparation
+ai_provider: OpenAI
+ai_system: ChatGPT
+integration_type: Human-assisted, external interface
+purpose: Document interpretation and structured extraction
+human_review: Required before ingestion
+automated_decision_making: No AI-based automated decisions
+ai_in_production_app: false
+main_risks:
+  - Incorrect extraction or answer interpretation
+  - Missing provenance or duplicate questions
+  - Disclosure of restricted or personal information
+controls:
+  - Verify content and answers against original sources
+  - Record provenance and quarantine problematic items
+  - Review duplicates and validate schema before ingestion
+  - Keep restricted materials and personal records private
+  - Share only permitted content with external AI tools
+```
+
+### Potential improvements
+
+- Reusable Python orchestration for extraction support, standardization and review artifacts, with human approval gates.
+- Systematic cross-batch deduplication beyond existing ID conflict handling.
+- Formalize metric definitions and reusable analytics logic in a lightweight semantic layer.
+- Maintain a versioned AI inventory and risk/control documentation.
+
+These are proposed extensions, not deployed functionality.
 
 ## Public application architecture
 
-A public demo has different requirements from a local study tool. Each visitor receives an isolated temporary database so the application can demonstrate scoring and analytics without retaining a shared history or requiring accounts.
+Each public visitor receives an isolated, temporary DuckDB database; no accounts, shared history or integrated LLM inference.
 
 
 ```{=html}
@@ -73,7 +138,7 @@ A public demo has different requirements from a local study tool. Each visitor r
 ```
 
 
-The browser updates the countdown display, but the server enforces the deadline. This separates responsive presentation from assessment rules.
+**Timing:** Browser countdown, server-enforced deadline.
 
 ## Relational data model
 
@@ -83,19 +148,17 @@ The browser updates the countdown display, but the server enforces the deadline.
 ```
 
 
-The grain of **attempts** is one saved response per question per session. The composite primary key prevents duplicate responses at that grain and allows answer revision to replace the previous saved value. Keeping questions, sessions and attempts separate supports reuse of questions and session-level scoring. Relationships are logical; foreign keys are not enforced in the current schema.
+- **Grain:** One saved response per question per session.
+- **Composite primary key:** Prevents duplicate attempts and supports answer revision.
+- **Relationships:** Logical one-to-many relationships; foreign keys are not enforced.
 
 ## Engineering decisions
 
-| Decision | Problem addressed |
-|---|---|
-| JSONL question records | Standardizes exercises independently of the application interface. |
-| Embedded DuckDB | Supports SQL analytics without operating a separate database service. |
-| Separate study and simulation metrics | Avoids treating learning practice as equivalent to timed assessment. |
-| Server-enforced deadline | Prevents assessment rules from depending solely on a browser timer. |
-| Temporary visitor database | Isolates public sessions without persistent accounts. |
-| Synthetic exercises | Demonstrates functionality without distributing restricted materials. |
-| Regression tests | Makes engine behavior verifiable as code changes. |
+- **Data reliability:** Standardized JSONL, transactional ingestion and ID-level idempotency.
+- **Lightweight infrastructure:** Embedded DuckDB for operational and analytical workloads.
+- **Assessment integrity:** Separate study/simulation metrics and server-enforced deadlines.
+- **Responsible AI and privacy:** Human-reviewed upstream AI assistance, synthetic demo data and isolated visitor sessions.
+- **Maintainability:** Reusable metric logic and regression tests.
 
 ## Implemented outputs
 
@@ -105,11 +168,15 @@ The grain of **attempts** is one saved response per question per session. The co
 ```
 
 
-The public demonstration provides study feedback, timed simulations, objective scoring, answer revision, separate performance analytics and confirmed progress reset. The repository includes an independent regression suite. These are implemented capabilities, not evidence of improved learning outcomes.
+- Study feedback, timed simulations, objective scoring and answer revision.
+- Separate performance analytics, confirmed progress reset and regression tests.
+- Implemented functionality, not evidence of improved learning outcomes.
 
 ## Limitations
 
-Synthetic exercises are not calibrated to official exam difficulty. Written answers require manual review. Public progress is discarded at session end; persistent accounts and recovery are outside the demo scope.
+- Synthetic exercises are not calibrated to official exam difficulty.
+- Written answers require manual review.
+- No persistent accounts or progress recovery in the public demo.
 
 ## Links
 

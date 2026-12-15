@@ -2,7 +2,7 @@ name: Validate and publish Quarto website
 
 on:
   push:
-    branches: [main, 'fix/portfolio-release-validation', 'feature/homepage-reorganization']
+    branches: [main, 'fix/portfolio-release-validation', 'feature/homepage-reorganization', 'feature/examprep-architecture-governance']
   pull_request:
     branches: [main]
   workflow_dispatch:
