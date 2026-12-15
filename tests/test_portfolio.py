@@ -112,7 +112,7 @@ def verify(base, sha=None):
                         flow = page.locator(".examprep-workflow")
                         expect(flow).to_be_visible()
                         expect(flow.locator(".architecture-silver .architecture-node")).to_have_count(2)
-                        expect(flow.locator(".workflow-artifacts")).to_contain_text("Quarantine")
+                        expect(flow.locator(".workflow-artifacts").filter(has_text="Supporting artifacts")).to_contain_text("Quarantine")
                         expect(flow.locator(".workflow-tables code")).to_have_count(3)
                         ingestion = flow.locator(".workflow-ingestion")
                         expect(ingestion.locator(".architecture-node")).to_have_count(3)
