@@ -36,3 +36,9 @@
 - Ingestion refinement: verified public engine.py initializer and ingest() validate full batches before explicit BEGIN/COMMIT and use questions.id primary key with ON CONFLICT DO NOTHING. Updated diagram, prose and acceptance checks to distinguish ID-level idempotency from content deduplication; Bronze/Silver/Gold are logical layers, not database schemas. Existing IDs are skipped, not overwritten. Semantic layer, OLTP/OLAP, governance and hero retained. Preview approval and CI still required before merge.
 
 - Editorial refinement: condensed preparation/ingestion/serving, semantic layer, AI governance and subsequent prose into concise technical highlights; retained diagrams, inventory, metric status distinctions and limitations. User liked ingestion architecture; final editorial preview and release validation pending.
+
+## Release audit — user approved publication
+- User approved final editorial preview. Merge and publication blocked by missing remote asset assets/img/examprep-study-screenshot.webp. Latest failed run 49431496746 rendered successfully but browser log shows HTTP 404 and assertion ExamPrep hero screenshot missing. Earlier production run 49382949673 passed build, deployment and live desktop/mobile tests. Do not weaken image validation.
+- Next: commit/push local screenshot on feature/examprep-architecture-governance, verify clean preview CI, merge PR into main, verify Pages and live release marker.
+- Branch audit: feature/homepage-reorganization, feature/portfolio-card-navigation, feature/portfolio-project-pages, feature-career-journey, fix/portfolio-release-validation, mentorship-page and quarto-redesign are all zero commits ahead of main and can be removed after release. Preserve main, backup-jekyll-2026 and gh-pages. No remote branches deleted yet.
+- Maintenance warning: Actions logs flag Node.js 20 deprecation for checkout@v4 and setup-python@v5; not the cause of failed preview. Review compatible action versions separately.
