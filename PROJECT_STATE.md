@@ -32,3 +32,5 @@
 - Pending: verify preview CI and desktop/mobile visual review with user. Merge only after approval. No changes to the actual ExamPrep application or private data; reusable orchestration, cross-batch deduplication, formal semantic files and maintained AI inventory remain proposed.
 
 - Hero refinement: real user-supplied Study mode screenshot at assets/img/examprep-study-screenshot.webp, responsive framed image and demo/source buttons below; added explicit Quarto resource and browser checks. Image is user-managed locally; remote asset not visible at time of update, so commit/push of image and successful CI remain required before release.
+
+- Ingestion refinement: verified public engine.py initializer and ingest() validate full batches before explicit BEGIN/COMMIT and use questions.id primary key with ON CONFLICT DO NOTHING. Updated diagram, prose and acceptance checks to distinguish ID-level idempotency from content deduplication; Bronze/Silver/Gold are logical layers, not database schemas. Existing IDs are skipped, not overwritten. Semantic layer, OLTP/OLAP, governance and hero retained. Preview approval and CI still required before merge.
