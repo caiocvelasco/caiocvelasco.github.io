@@ -114,6 +114,11 @@ def verify(base, sha=None):
                         expect(flow.locator(".architecture-silver .architecture-node")).to_have_count(2)
                         expect(flow.locator(".workflow-artifacts")).to_contain_text("Quarantine")
                         expect(flow.locator(".workflow-tables code")).to_have_count(3)
+                        ingestion = flow.locator(".workflow-ingestion")
+                        expect(ingestion.locator(".architecture-node")).to_have_count(3)
+                        for label in ("Schema validation", "Transactional batch insertion", "Question-ID idempotency", "ON CONFLICT DO NOTHING", "duplicate content"):
+                            expect(ingestion).to_contain_text(label)
+                        expect(page.locator("main")).to_contain_text("logical architectural layers")
                         expect(flow).to_contain_text("OLTP")
                         expect(flow).to_contain_text("OLAP")
                         expect(flow).to_contain_text("SEMANTIC LAYER")
