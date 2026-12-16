@@ -3,7 +3,6 @@ project:
   output-dir: _site
   render:
     - index.qmd
-    - mentoria/index.qmd
     - projects/exam-prep.qmd
   resources:
     - assets/img/flag-*.svg
@@ -60,8 +59,6 @@ website:
             href: index.qmd#teaching
           - text: Foundations for Causal Inference
             href: https://caiocvelasco.github.io/foundations-for-causal-inference/
-      - text: "Mentorship (Brazil)"
-        href: mentoria/index.qmd
     right:
       - icon: github
         href: https://github.com/caiocvelasco
