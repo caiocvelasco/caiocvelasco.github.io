@@ -1,7 +1,7 @@
 # Project state — 2026-12-14
 
 ## Current implementation
-- Quarto portfolio, sticky profile, career journey, mentorship page, visual project cards, dedicated ExamPrep case study.
+- Quarto portfolio, sticky profile, career journey, visual project cards, dedicated ExamPrep case study.
 - Production source: main at e2870c1 (homepage PR #6 merged; Pages workflow 49382949673 completed successfully, including live release verification). Historical gh-pages branch is not the current Actions deployment source.
 - Release validation branch fix/portfolio-release-validation at 64dd2be (successful workflow 49336444710); reused as the preview base.
 
@@ -39,6 +39,11 @@
 
 ## Release audit — user approved publication
 - User approved final editorial preview. Screenshot committed by user in 8e11935; run 49431947288 confirmed HTTP 200 and passed image assertion. That run exposed a Playwright strict-mode error: two workflow-artifacts blocks exist after ingestion refinement. Scoped quarantine assertion to Supporting artifacts without weakening checks. Earlier production run 49382949673 passed build, deployment and live desktop/mobile tests.
-- PR #7 opened; next: verify corrected preview CI, merge into main, verify Pages and live release marker.
+- PR #7 merged into main (cc35c5b); see GitHub Actions for release status.
 - Branch audit: feature/homepage-reorganization, feature/portfolio-card-navigation, feature/portfolio-project-pages, feature-career-journey, fix/portfolio-release-validation, mentorship-page and quarto-redesign are all zero commits ahead of main and can be removed after release. Preserve main, backup-jekyll-2026 and gh-pages. No remote branches deleted yet.
 - Maintenance warning: Actions logs flag Node.js 20 deprecation for checkout@v4 and setup-python@v5; not the cause of failed preview. Review compatible action versions separately.
+
+## Mentorship archive — 2026-12-16
+- User requested retirement of the Mentorship page. Remove its navbar item and explicit Quarto render target; retain the original `mentoria/index.qmd` and assets in the repository for future reactivation. Do not archive the entire portfolio repository.
+- No changes to the homepage, ExamPrep, other projects, analytics configuration, or Pages settings. Browser acceptance tests now require no Mentorship navbar link and HTTP 404/410 for both legacy page URLs, while retaining all portfolio/ExamPrep checks.
+- Branch: `archive-mentorship`; release via the existing main-only GitHub Actions workflow. Deployment verification pending until merged and the workflow succeeds. To reactivate, restore the render target, navbar link and relevant acceptance checks.
