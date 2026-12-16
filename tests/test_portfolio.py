@@ -84,6 +84,8 @@ def verify(base, sha=None):
                     toggle = page.locator("#quarto-header .navbar-toggler")
                     if toggle.is_visible():
                         toggle.click()
+                expect(page.locator("#quarto-header a[href*='mentoria/']")).to_have_count(0)
+                expect(page.locator("#quarto-header .nav-link").filter(has_text="Mentorship")).to_have_count(0)
                 menu = page.locator("#quarto-header .dropdown-toggle").filter(has_text="Projects")
                 expect(menu).to_be_visible()
                 menu.click()
@@ -98,7 +100,7 @@ def verify(base, sha=None):
                 exam_menu = page.locator("#quarto-header .dropdown-item").filter(has_text="ExamPrep")
                 exam_card = cards.filter(has_text="ExamPrep").locator(".project-card-link")
                 assert exam_menu.evaluate("(e) => e.href") == exam_card.evaluate("(e) => e.href"), "ExamPrep destinations differ"
-                for path, selector in [("projects/exam-prep.html", ".data-model"), ("mentoria/index.html", ".mentoria-layout")]:
+                for path, selector in [("projects/exam-prep.html", ".data-model")]:
                     response = page.goto(url(path), wait_until="load")
                     assert response and response.ok, f"Missing page: {path}"
                     expect(page.locator(selector).first).to_be_visible()
@@ -126,7 +128,11 @@ def verify(base, sha=None):
                         expect(page.locator("pre").filter(has_text="ai_in_production_app")).to_be_visible()
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"ExamPrep horizontal overflow at {width}"
 
-                print(f"PASS: {width}px — ten cards, education, thumbnails, grid, logo, menu weights, links, ExamPrep and Mentoria")
+                for path in ("mentoria/", "mentoria/index.html"):
+                    archived = context.request.get(url(path))
+                    assert archived.status in (404, 410), f"Archived mentorship still served: {path} HTTP {archived.status}"
+
+                print(f"PASS: {width}px — ten cards, education, thumbnails, grid, logo, menu weights, links, ExamPrep and mentorship archive")
                 context.close()
         finally:
             browser.close()
